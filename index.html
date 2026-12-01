@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>萨提亚家庭咨询虚拟训练场</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#faf7f2; --bg2:#f3ede3; --card:#ffffff; --card2:#f7f1e7;
+  --ink:#2c2620; --ink2:#5d5347; --ink3:#8a7d6c;
+  --line:#e3d9c8; --line2:#d3c4ab;
+  --terra:#b0512c; --terra-d:#8f3f20; --terra-soft:#f6e3d8;
+  --teal:#2e6f68; --teal-d:#20544e; --teal-soft:#dcebe7;
+  --sage:#7a8b5a; --gold:#c08a2d; --gold-soft:#f4e8cd;
+  --danger:#a83226; --danger-soft:#f7ded9;
+  --shadow:0 10px 30px rgba(74,54,32,.10);
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1d1a16; --bg2:#242019; --card:#2a251e; --card2:#332c22;
+    --ink:#f0e9dd; --ink2:#c9bda9; --ink3:#9c8f7a;
+    --line:#453b2d; --line2:#5a4d39;
+    --terra:#d97e52; --terra-d:#e89a72; --terra-soft:#4a2f21;
+    --teal:#6fb3a9; --teal-d:#8fc8be; --teal-soft:#24403c;
+    --sage:#a3b47e; --gold:#d9ab55; --gold-soft:#453a22;
+    --danger:#e07a6a; --danger-soft:#4a2721;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
+h1,h2,h3,.serif{font-family:"Noto Serif SC","Noto Sans SC",serif}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:var(--teal-d)}
+
+/* ---------- Hero ---------- */
+.hero{background:var(--teal-d);color:#f5efe2;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(245,239,226,.08)}
+.hero .kicker{font-size:13px;letter-spacing:.28em;color:#cfe3dc;font-weight:700}
+.hero h1{font-size:clamp(30px,5.4vw,46px);margin:10px 0 8px;line-height:1.25;font-weight:900}
+.hero p.lead{max-width:760px;margin:0;color:#e6ddcb;font-size:16.5px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.hero .meta span{border:1px solid rgba(245,239,226,.4);border-radius:999px;padding:4px 14px;font-size:13px;color:#f0e9da}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 20px;font-size:15px;font-weight:700;text-decoration:none;min-height:44px;transition:transform .12s ease, background .12s ease}
+.btn:active{transform:scale(.98)}
+.btn-light{background:#f5efe2;color:#20544e}
+.btn-ghost{background:transparent;color:#f5efe2;border-color:rgba(245,239,226,.55)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-line{background:var(--card);color:var(--ink);border-color:var(--line2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-sm{padding:6px 14px;min-height:38px;font-size:14px}
+
+/* ---------- Teacher path ---------- */
+.path{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin-top:-24px;position:relative;z-index:3;padding:20px 22px}
+.path h2{margin:0 0 4px;font-size:19px}
+.path p{margin:0 0 14px;color:var(--ink2);font-size:14px}
+.path-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.path-step{background:var(--card2);border-radius:10px;padding:14px 16px}
+.path-step b{display:flex;align-items:center;gap:8px;font-size:15px}
+.path-step b i{font-style:normal;background:var(--terra);color:#fff;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.path-step p{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.path-step a{font-weight:700}
+
+section.block{padding:40px 0 6px}
+.sec-head{margin-bottom:16px}
+.sec-head h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 4px}
+.sec-head p{margin:0;color:var(--ink2);max-width:820px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--terra);border:1px solid var(--terra);border-radius:999px;padding:2px 10px;margin-bottom:8px}
+
+/* ---------- Demo ---------- */
+.demo-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.demo-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--card2)}
+.demo-bar .stage-now{font-weight:700;color:var(--teal-d);font-size:14px}
+.demo-body{height:380px;overflow-y:auto;padding:18px;background:var(--bg)}
+.demo-foot{padding:14px 18px;border-top:1px solid var(--line);display:none}
+.demo-foot.show{display:block}
+.progress{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;flex:1;min-width:120px}
+.progress i{display:block;height:100%;background:var(--teal);width:0;transition:width .4s ease}
+
+/* ---------- Case cards ---------- */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.case-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.case-card.active{border-color:var(--teal)}
+.case-card .lvl{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 11px;background:var(--teal-soft);color:var(--teal-d)}
+.chip.warm{background:var(--terra-soft);color:var(--terra-d)}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+.case-card h3{margin:2px 0 0;font-size:20px}
+.case-card p{margin:0;color:var(--ink2);font-size:14.5px}
+.case-card ul{margin:2px 0 0;padding-left:20px;color:var(--ink2);font-size:14.5px}
+.case-card .foot{margin-top:auto;padding-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+.member-line{display:flex;gap:8px;flex-wrap:wrap}
+.member-line span{font-size:13px;background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:3px 10px}
+
+/* ---------- Practice ---------- */
+.practice{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.practice-top{padding:18px 20px 6px;border-bottom:1px solid var(--line)}
+.practice-top h3{margin:0;font-size:19px}
+.practice-top p{margin:2px 0 10px;color:var(--ink2);font-size:14px}
+.stepper{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.step{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;background:var(--bg);color:var(--ink2)}
+.step b{display:block;font-size:14.5px;color:var(--ink)}
+.step.now{border-color:var(--terra);background:var(--terra-soft)}
+.step.done{border-color:var(--teal);background:var(--teal-soft)}
+.step .goal{font-size:12.5px}
+.member-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px 0}
+.mtab{display:flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 16px 5px 6px;font-size:14.5px;font-weight:700;min-height:44px;color:var(--ink)}
+.mtab .av{width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:900;flex:none}
+.mtab small{display:block;font-weight:400;font-size:11.5px;color:var(--ink2);line-height:1.3;text-align:left}
+.mtab.on{border-color:var(--terra);background:var(--terra-soft)}
+.member-note{margin:10px 20px 0;font-size:13.5px;color:var(--ink2);background:var(--card2);border-radius:8px;padding:8px 12px}
+.chat{height:400px;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.msg{display:flex;gap:10px;max-width:88%}
+.msg .av{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px}
+.msg .bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:9px 14px;box-shadow:0 2px 8px rgba(74,54,32,.05)}
+.msg .who{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:2px}
+.msg .who em{font-style:normal;color:var(--terra);font-weight:700}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg.me .bubble{background:var(--teal);border-color:var(--teal);color:#fff;border-radius:14px 4px 14px 14px}
+.msg.me .who{color:#dcebe7;text-align:right}
+.msg.sys{align-self:center;max-width:94%}
+.msg.sys .bubble{background:var(--gold-soft);border:1px dashed var(--gold);color:var(--ink);border-radius:12px;font-size:14px;text-align:left}
+.msg.alert .bubble{background:var(--danger-soft);border:1.5px solid var(--danger);color:var(--ink);border-radius:12px}
+.msg.alert .who{color:var(--danger)}
+.typing{font-size:13px;color:var(--ink3);padding:0 20px 6px;min-height:22px;background:var(--bg)}
+.input-zone{border-top:1px solid var(--line);padding:14px 20px 18px;background:var(--card)}
+.tech-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tchip{border:1px solid var(--line2);background:var(--card2);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;color:var(--ink);min-height:36px}
+.tchip:hover{border-color:var(--teal);color:var(--teal-d)}
+.input-row{display:flex;gap:10px;align-items:flex-end}
+.input-row textarea{flex:1;border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;resize:vertical;min-height:52px;max-height:120px;background:var(--bg);color:var(--ink)}
+.input-row textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.stage-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.stage-actions .hint{font-size:13px;color:var(--ink3)}
+
+/* ---------- Feedback ---------- */
+.feedback{display:none;border-top:2px solid var(--teal);background:var(--teal-soft);padding:20px}
+.feedback.show{display:block}
+.feedback h3{margin:0 0 4px;font-size:19px;color:var(--teal-d)}
+.feedback .total{font-size:15px;margin-bottom:12px}
+.feedback .total b{font-size:26px;color:var(--terra)}
+.dim{margin-bottom:10px}
+.dim .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.dim .bar{height:10px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.dim .bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .8s ease}
+.dim p{margin:3px 0 0;font-size:13.5px;color:var(--ink2)}
+.utter{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.utter h4{margin:0 0 8px;font-size:15px}
+.utter ul{margin:0;padding-left:20px;font-size:14px;color:var(--ink2)}
+.utter li{margin-bottom:6px}
+.utter li b{color:var(--ink)}
+.fb-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Knowledge ---------- */
+.know-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.know-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.know-card h3{margin:0 0 10px;font-size:18px}
+.know-card p,.know-card li{color:var(--ink2);font-size:14.5px}
+.know-card ul{margin:6px 0;padding-left:20px}
+.iceberg{margin:6px auto 4px;max-width:340px}
+.ice-layer{margin:0 auto;text-align:center;color:#fff;font-size:13px;font-weight:700;padding:5px 8px;border-radius:6px;line-height:1.45}
+.waterline{border-top:2.5px dashed var(--teal);margin:7px 0;text-align:right;font-size:11.5px;color:var(--teal-d);font-weight:700}
+.stance-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stance{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.stance h3{margin:0 0 4px;font-size:16.5px}
+.stance .sub{font-size:12.5px;font-weight:700;color:var(--terra)}
+.stance p{margin:6px 0 0;font-size:13.5px;color:var(--ink2)}
+.stance.good{border:1.5px solid var(--teal);background:var(--teal-soft)}
+.stance.good .sub{color:var(--teal-d)}
+.text-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.text-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow)}
+.text-card h3{margin:0 0 8px;font-size:17.5px}
+.text-card p,.text-card li{font-size:14.5px;color:var(--ink2)}
+.text-card ul{margin:6px 0;padding-left:20px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--ink3);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:all .3s ease;z-index:50;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media (max-width:860px){
+  .path-steps,.case-grid,.know-grid,.text-grid{grid-template-columns:1fr}
+  .stance-grid{grid-template-columns:1fr 1fr}
+  .chat{height:340px}
+  .demo-body{height:320px}
+  .msg{max-width:96%}
+  .step{min-width:calc(50% - 6px)}
+}
+@media (max-width:520px){.stance-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">萨提亚模式 · SATIR MODEL · 家庭咨询演练</div>
+    <h1>萨提亚家庭咨询虚拟训练场</h1>
+    <p class="lead">为家庭咨询课程研究生与新手家庭咨询师设计。在这里，你将走进两个虚拟家庭——一个困在短视频与指责里，一个困在沉默与讨好里——轮流与每位家庭成员对话，在冰山之下，练习看见感受、期待与渴望，练习以一致性代替指责、讨好、讲道理与打岔。</p>
+    <div class="meta">
+      <span>面向：研究生 · 新手家庭咨询师</span>
+      <span>流派：萨提亚模式</span>
+      <span>案例：2 个 · 各 4 个阶段</span>
+      <span>无需注册 · 打开即练</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="#demo">▶ 一键播放完整演示</a>
+      <a class="btn btn-ghost" href="#practice">进入案例练习</a>
+      <a class="btn btn-ghost" href="#guide">使用说明</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="path" id="top-path">
+    <h2>评分体验路径（教师专用 · 全程免注册）</h2>
+    <p>本页即完整作品：对话模拟、阶段评分、知识图谱与伦理提示都在这一页内完成，不收集任何个人信息。</p>
+    <div class="path-steps">
+      <div class="path-step"><b><i>1</i>看演示</b><p>点击下方<a href="#demo">「播放演示」</a>，约 1 分钟看完一段完整预设演练：咨询师提问、家庭成员各自回应、四阶段推进与最终评分一次呈现。</p></div>
+      <div class="path-step"><b><i>2</i>亲手练</b><p>在<a href="#practice">练习区</a>任选案例，点选一位家庭成员，输入咨询师的话发送。每位成员各说各话、姿态鲜明。</p></div>
+      <div class="path-step"><b><i>3</i>看评分</b><p>每个阶段至少对话 2 轮后点「结束本阶段并查看点评」，即生成五维评分、逐句回看与改进建议；四阶段完成有总评。</p></div>
+    </div>
+  </div>
+
+  <!-- ============ DEMO ============ -->
+  <section class="block" id="demo">
+    <div class="sec-head">
+      <span class="tag">完整预设演练</span>
+      <h2>演示：案例 A 的一段完整咨询</h2>
+      <p>这段演示使用案例 A「手机放不下的一家人」的预设脚本，展示训练场的标准流程：建立联系 → 评估姿态与冰山 → 干预练习 → 整合结案，以及系统如何给出阶段评分。播放时可暂停、重播。</p>
+    </div>
+    <div class="demo-card">
+      <div class="demo-bar">
+        <button class="btn btn-terra btn-sm" id="demoPlay">▶ 播放演示</button>
+        <button class="btn btn-line btn-sm" id="demoReset">↺ 重新播放</button>
+        <div class="progress"><i id="demoProg"></i></div>
+        <span class="stage-now" id="demoStage">尚未开始</span>
+      </div>
+      <div class="demo-body" id="demoBody">
+        <div class="msg sys"><div class="bubble">点击「播放演示」，将自动呈现咨询师与林秀英（母亲）、林国强（父亲）、小宇（儿子）三人的分阶段对话。演示中的家庭成员轮流出场、各说各话，正是本训练场的核心交互方式。</div></div>
+      </div>
+      <div class="demo-foot" id="demoFoot">
+        <h3 style="margin:0 0 6px;font-size:17px">演示评分（系统按五维模型生成）</h3>
+        <p style="margin:0 0 10px;color:var(--ink2);font-size:14.5px">综合 <b style="color:var(--terra);font-size:20px">86 分</b>。咨询师全程没有评判任何一位成员，先与母亲的焦虑同在，再借冰山提问让父亲说出「怕儿子重蹈自己覆辙」的观点与期待，最后引导小宇用一致性表达说出渴望——「我希望你们先听我说完」。可提升处：结案阶段可再明确邀请父亲参与家庭作业，提高改变的系统性。</p>
+        <div id="demoDims"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CASES ============ -->
+  <section class="block" id="cases">
+    <div class="sec-head">
+      <span class="tag">两个案例 · 不同层面 · 不同方向</span>
+      <h2>选择一个家庭，走进他们的冰山</h2>
+      <p>案例 A 在亲子层面练「沟通姿态识别」；案例 B 在夫妻层面练「冰山深层与原生家庭规则」。两个案例共用同一套四阶段流程与五维评分，练法相通、难点各异。</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card active" id="cardA">
+        <div class="lvl"><span class="chip">案例 A</span><span class="chip warm">亲子层面</span><span class="chip gold">方向：沟通姿态</span></div>
+        <h3>手机放不下的一家人</h3>
+        <p>15 岁的小宇沉迷短视频，成绩下滑。母亲越管越气、开口就是指责；父亲只讲道理、摆数据；小宇当面认错转头照玩，被逼急了就开玩笑打岔。一家人都说「为了这个家好」，却谁也听不见谁。</p>
+        <div class="member-line"><span>林秀英 · 母 · 指责型</span><span>林国强 · 父 · 超理智型</span><span>小宇 · 子 · 讨好／打岔型</span></div>
+        <ul>
+          <li>训练重点：识别四种不一致沟通姿态</li>
+          <li>冰山初探：从「玩手机」行为下探到感受与渴望</li>
+          <li>一致性练习：帮小宇把讨好改成说真话</li>
+        </ul>
+        <div class="foot"><button class="btn btn-teal" data-pick="A">进入案例 A 练习</button></div>
+      </article>
+      <article class="case-card" id="cardB">
+        <div class="lvl"><span class="chip">案例 B</span><span class="chip warm">夫妻层面</span><span class="chip gold">方向：冰山与家庭规则</span></div>
+        <h3>为教育吵不停的夫妻</h3>
+        <p>周敏和沈浩总为 9 岁女儿的教育吵架：报不报补习班、能不能玩平板。周敏先讨好、后爆发指责；沈浩一吵就沉默、转身加班。两人都重复着各自原生家庭的规则——「有话不能直说」与「哭闹就是不懂事」。</p>
+        <div class="member-line"><span>周敏 · 妻 · 讨好／指责型</span><span>沈浩 · 夫 · 超理智／回避型</span><span>小雨 · 女 · 讨好型</span></div>
+        <ul>
+          <li>训练重点：深挖冰山——感受、期待、渴望与自我价值</li>
+          <li>追溯原生家庭规则如何进入现在的婚姻</li>
+          <li>一致性练习：把指责与冷处理换成直接表达需要</li>
+        </ul>
+        <div class="foot"><button class="btn btn-teal" data-pick="B">进入案例 B 练习</button></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ PRACTICE ============ -->
+  <section class="block" id="practice">
+    <div class="sec-head">
+      <span class="tag">互动演练区</span>
+      <h2>练习：你来说咨询师的话</h2>
+      <p>操作方式：先点选一位家庭成员（一对一聚焦交谈，可随时切换），在输入框里以咨询师身份发言，点「发送」或按回车。成员会按各自的沟通姿态与冰山层次回应你——你的提问越往冰山深处去，他们说出的东西就越不一样。每个阶段至少对话 2 轮，即可结束本阶段查看汇总点评。</p>
+    </div>
+    <div class="practice">
+      <div class="practice-top">
+        <h3 id="caseTitle">案例 A · 手机放不下的一家人</h3>
+        <p id="caseBrief">亲子层面 ｜ 方向：沟通姿态识别与一致性表达</p>
+        <div class="stepper" id="stepper"></div>
+      </div>
+      <div class="member-tabs" id="memberTabs"></div>
+      <p class="member-note" id="memberNote"></p>
+      <div class="chat" id="chat"></div>
+      <div class="typing" id="typing"></div>
+      <div class="input-zone">
+        <div class="tech-chips" id="techChips"></div>
+        <div class="input-row">
+          <textarea id="cInput" rows="2" placeholder="以咨询师身份，对当前选中的成员说话……（例如：秀英，当你看到小宇又拿起手机时，你心里最先冒出来的是什么感受？）"></textarea>
+          <button class="btn btn-terra" id="sendBtn">发送</button>
+        </div>
+        <div class="stage-actions">
+          <button class="btn btn-teal" id="endStageBtn" disabled>结束本阶段并查看点评</button>
+          <span class="hint" id="roundHint">本阶段已对话 0 轮（至少 2 轮后可查看点评）</span>
+          <button class="btn btn-line btn-sm" id="restartBtn">重新开始本案例</button>
+        </div>
+      </div>
+      <div class="feedback" id="feedback"></div>
+    </div>
+  </section>
+
+  <!-- ============ KNOWLEDGE ============ -->
+  <section class="block" id="knowledge">
+    <div class="sec-head">
+      <span class="tag">萨提亚知识图谱</span>
+      <h2>对话背后的理论：冰山与沟通姿态</h2>
+      <p>训练场里每位成员的回应都按冰山隐喻写成：你问到哪一层，他们就答到哪一层。只问行为，得到的永远是辩解与指责；问到渴望与自我，才触得到改变的入口。</p>
+    </div>
+    <div class="know-grid">
+      <div class="know-card">
+        <h3>冰山隐喻：行为之下有七层</h3>
+        <div class="iceberg" id="iceberg"></div>
+        <p>萨提亚认为，一个人的行为只是冰山露出水面的一角。水面之下依次是应对姿态、感受、感受的感受、观点（信念）、期待、渴望，最深处是「自我」——生命力与自我价值感所在。咨询的目标不是削平水面上的行为，而是潜入水下，让一个人在渴望与自我层面获得新的体验。</p>
+      </div>
+      <div class="know-card">
+        <h3>核心技术点（练习中会用到）</h3>
+        <ul>
+          <li><b>接触与同在</b>：先与人联结，再处理问题；用名字、眼神与好奇建立安全。</li>
+          <li><b>冰山提问</b>：沿「感受 → 观点 → 期待 → 渴望」逐层发问，把指责翻译成需要。</li>
+          <li><b>姿态识别与雕塑</b>：在对话中听出指责、讨好、超理智、打岔，并请成员用身体姿势把姿态「摆出来」看。</li>
+          <li><b>家庭规则转化</b>：把「应该、不准、必须」的人性化规则，改写成可以选择的指南。</li>
+          <li><b>一致性表达示范</b>：咨询师自己先做到同时照顾自我、他人与情境——说感受、说需要、不评判。</li>
+          <li><b>温度读取与积极定向</b>：始终假设每个行为背后都有正向渴望，先找资源，再谈改变。</li>
+        </ul>
+        <p>练习区的输入框上方备有「技术提示句」按钮，点一下即可把冰山提问、一致性示范等句式填入输入框，改一改就能用。</p>
+      </div>
+    </div>
+    <h3 style="margin:22px 0 10px;font-size:18px" class="serif">五种沟通姿态：四种求生存，一种求成长</h3>
+    <div class="stance-grid">
+      <div class="stance"><h3>指责型</h3><span class="sub">顾自己 · 忽略他人与情境</span><p>「都是你的错！」以攻击保护脆弱的自我，内在常是孤单与怕失控。案例中母亲、妻子的爆发都是这一型。</p></div>
+      <div class="stance"><h3>讨好型</h3><span class="sub">顾他人 · 忽略自己与情境</span><p>「好好好，都听你的。」以顺从换取不被抛弃，内在是低自我价值。案例中的小宇、小雨都在用它。</p></div>
+      <div class="stance"><h3>超理智型</h3><span class="sub">顾情境 · 忽略自己与他人</span><p>「我们理性分析一下。」只讲数据与道理，把感受隔离在外。案例中两位父亲的姿态都是这一型。</p></div>
+      <div class="stance"><h3>打岔型</h3><span class="sub">三者皆忽略</span><p>「哎呀说这个干嘛——你们看这个视频！」以转移话题逃开压力，内在是无人关注的慌张。</p></div>
+      <div class="stance good"><h3>一致型</h3><span class="sub">自我 · 他人 · 情境兼顾</span><p>「我现在很着急，也很心疼你，我希望我们一起想办法。」言语、感受与内在一致——这是全场练习的目标姿态。</p></div>
+    </div>
+  </section>
+
+  <!-- ============ GUIDE / ETHICS ============ -->
+  <section class="block" id="guide">
+    <div class="sec-head">
+      <span class="tag">使用说明 · 系统观 · 伦理</span>
+      <h2>使用说明与边界</h2>
+    </div>
+    <div class="text-grid">
+      <div class="text-card">
+        <h3>使用说明</h3>
+        <ul>
+          <li><b>访问方式</b>：打开本页即进入训练场，无需注册、登录，不收集个人信息；手机与电脑均可使用。</li>
+          <li><b>推荐顺序</b>：先看一遍完整演示 → 练案例 A（姿态识别）→ 练案例 B（冰山深挖）→ 对照知识图谱复盘。</li>
+          <li><b>对话方式</b>：点选成员后一对一交谈；切换成员时，前一位的谈话保留在记录中，方便对比「各说各话」。</li>
+          <li><b>评分方式</b>：每阶段结束生成一次汇总点评（五维分数＋逐句回看＋建议）；四阶段全练完生成总评。</li>
+          <li><b>重置</b>：点「重新开始本案例」可清空重练；刷新页面亦会重置（本页不保存记录）。</li>
+        </ul>
+      </div>
+      <div class="text-card">
+        <h3>系统观如何体现</h3>
+        <ul>
+          <li><b>问题在关系，不在个人</b>：案例从不设定「问题孩子」或「坏脾气妻子」——症状是家庭互动循环的产物。</li>
+          <li><b>各说各话</b>：同一件事，母亲听见「顶嘴」、父亲看见「自制力差」、孩子感到「没人听我说话」——切换成员即可亲历三种现实。</li>
+          <li><b>循环因果</b>：指责招来讨好与打岔，讨好又坐实指责；评分中的「系统观」一维专门奖励能看见循环、邀请多方参与的发言。</li>
+          <li><b>代际传递</b>：案例 B 中夫妻的姿态各自来自原生家庭规则，改变发生在「这一代改写规则」处。</li>
+        </ul>
+      </div>
+      <div class="text-card">
+        <h3>伦理与边界设计</h3>
+        <ul>
+          <li><b>虚拟声明</b>：所有人物与情节均为教学虚构，与真实个案无关；本场不能替代真实督导与临床训练。</li>
+          <li><b>知情同意的练习</b>：第一阶段任务包含说明保密原则与保密例外，评分会检查你是否谈到。</li>
+          <li><b>危机识别</b>：对话中若出现自伤、自杀、家暴、虐待等词，页面会立即弹出伦理提示卡，给出「暂停演练—评估风险—告知保密例外—转介」的处理顺序。</li>
+          <li><b>价值中立</b>：评分惩罚评判、说教与替家庭做决定，奖励好奇、接纳与赋能——与萨提亚「人有内在资源」的信念一致。</li>
+          <li><b>能力边界</b>：AI 成员的回应由预设脚本与关键词匹配生成，覆盖不了真实家庭的复杂性；分数是教学反馈，不是临床胜任力认证。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    萨提亚家庭咨询虚拟训练场 · 课程作业演示页 ｜ 流派：萨提亚模式（Virginia Satir）｜ 核心概念：冰山隐喻、沟通姿态、家庭规则、自我价值、一致性沟通<br/>
+    本页所有家庭、人物与对话均为教学虚构；AI 回应为预设脚本模拟，仅供课堂演练与评分演示使用。
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script>
+/* ================= 数据：阶段 ================= */
+var STAGES=[
+ {name:"第一阶段 · 建立联系",goal:"接触、同在、说明保密与规则，先联结人，再处理问题。"},
+ {name:"第二阶段 · 评估探索",goal:"识别沟通姿态、画出互动循环、初探冰山上层（感受与观点）。"},
+ {name:"第三阶段 · 干预转化",goal:"深挖冰山（期待、渴望、自我），练习一致性表达与规则转化。"},
+ {name:"第四阶段 · 整合结案",goal:"总结新体验、肯定资源、约定家庭作业、为改变搭桥。"}
+];
+
+/* ================= 数据：案例 ================= */
+var CASES={
+A:{
+ title:"案例 A · 手机放不下的一家人", brief:"亲子层面 ｜ 方向：沟通姿态识别与一致性表达 ｜ 困境：短视频使用冲突",
+ open:"（一家三口坐下，母亲抱着手臂，父亲正襟危坐，儿子缩在椅子边抠手指。点选一位成员，开始你的第一次接触。）",
+ members:[
+  {id:"mom",name:"林秀英",role:"母亲 · 42岁",stance:"指责型",color:"#b0512c",av:"英",
+   note:"林秀英 · 指责型：开口快、音量高，句句指向儿子与丈夫；但她的指责底下是连续失眠与「怕儿子废掉」的恐慌。问到感受与渴望时，她会慢慢软下来。",
+   lines:{
+    open:["老师，我先说！这孩子没救了，一天到晚抱着手机刷短视频，作业拖到半夜，成绩从年级前五十掉到两百多。我说他一句，他顶我十句；他爸呢，就在旁边装没事人！",
+          "我每天下班回家第一件事就是看他写作业没有。结果呢？门一关，手机就掏出来了。你说我能不气吗？"],
+    feel:["（声音发抖）感受？我就是……急，还有怕。怕他这样下去考不上高中，怕我这个妈当得太失败。晚上我躺床上翻来覆去，想的全是这些。",
+          "其实我吼完他，自己躲在厨房也哭。我不是不心疼他，我是不知道除了吼，还能怎么办。"],
+    yearn:["我最想要的啊……就是他放学回来，能像小时候那样跟我说说学校的事。我不图他多出息，我就想这个家热热乎乎的，他别把我当仇人。",
+           "说到底，我就是希望他心里还有我这个妈，别什么都瞒着我。"],
+    expect:["我对他期待高吗？我觉得不高！别人家孩子能做到的，他为什么做不到？……（停顿）可能，我是拿他跟同事的孩子比，比得他喘不过气。",
+            "我总觉得他应该自觉。可你问我，他才十五岁，我这个「应该」是不是太大了点……"],
+    view:["我一直信一句话：小时候不管，长大管不了。我爸妈就是这么管我的，我不也过来了？",
+          "在我看来，手机就是祸根。把手机没收了，什么问题都解决了——可上次没收，他三天没跟我说话，我心里也慌。"],
+    rule:["我娘家规矩大：小孩不能顶嘴，吃饭不能看电视，大人说话要站好。我就是这么长大的，所以他一顶嘴，我火一下子就上来了。",
+          "我们家从我妈那辈就这样，急了就吼。吼完了又后悔，后悔完下次还吼。"],
+    self:["（低头）我这个人当妈当得好不好……有时候我站在镜子前都想问，我是不是特别失败。他爸不说话，儿子躲着我，这个家好像就我一个人在着急上火。"],
+    posture:["你让我摆个姿势？……那我就是手指着他、一只手叉腰这样吧。我站着都觉得累，可我停不下来，一停下来我就怕。",
+              "（比划着）就是这个样子，一只手指着人，嗓门特别大。其实指完我就后悔了。"],
+    default:["反正我把话放这儿：手机必须管！他要是再这样，我就把网线拔了！",
+              "老师你评评理，我管他难道还管错了吗？我这都是为了谁？",
+              "他爸就是这样，永远一句话没有。我一个人唱独角戏，唱了三年了！"]},
+   },
+  {id:"dad",name:"林国强",role:"父亲 · 45岁",stance:"超理智型",color:"#2e6f68",av:"强",
+   note:"林国强 · 超理智型：说话条理分明、爱引用数据与道理，几乎不谈感受。他的回避底下是「怕一开口就吵得更凶」的无力，以及少年时因沉迷游戏被父亲否定的旧伤。",
+   lines:{
+    open:["我先陈述一下事实。小宇本学期屏幕使用时间日均约四小时，成绩下滑了约一百五十名。我认为问题的核心在于自控力训练不足，以及家庭规则执行不一致。解决方案其实很明确：制定时间表，严格执行。",
+          "我不太同意我爱人的处理方式，情绪化解决不了问题。但孩子的问题客观存在，我们需要一套可执行的方案。"],
+    feel:["感受……（沉默几秒）我很少考虑这个问题。一定要说的话，是无力吧。我讲道理他不听，我发火又怕像我父亲那样。所以干脆不说。",
+          "（推了推眼镜）有点……挫败。开会我能说服一屋子人，回家连儿子都说不动。"],
+    yearn:["我希望这个家能平静一点。下班回来不要一进门就是吵架声。还有……我希望小宇能明白，我不是不关心他。",
+           "其实我想跟他像哥们儿一样聊聊。他小时候骑在我脖子上，现在见了我跟见了领导似的。"],
+    expect:["我期待他能为自己的前途负责。但你问我期待合不合理……十五岁，要求他像成年人一样自律，确实苛刻了。",
+            "我希望他至少遵守约定。说好玩半小时就是半小时，信用比成绩重要。"],
+    view:["我的观点是，短视频的算法设计就是针对人性弱点的，意志力很难对抗系统。所以与其骂孩子，不如管理环境。",
+          "坦白说，我年轻时也沉迷过游戏，被我父亲当众骂过，那种羞耻我现在还记得。所以我下决心不当那样的父亲，结果矫枉过正，成了什么都不管。"],
+    rule:["我父亲那辈，家里讲的是「男儿有泪不轻弹」，有事自己扛。所以我习惯了什么都往肚子里咽，用讲道理代替说感受。",
+          "我们老林家的规矩就是不吵架。结果我和秀英，一个吼，一个躲，也算是另一种「不吵架」吧。"],
+    self:["我是不是个好父亲……从参与度看，不及格。我总说工作忙，其实有时候是躲。躲在书房里，比面对他们娘俩容易。"],
+    posture:["姿势？我大概就是双手抱在胸前，站得远远的，看起来很冷静。其实我心里也急，只是不知道手该往哪儿放。",
+              "（站直）就是这样，下巴抬着，像在开会。难怪小宇说跟我说话像汇报工作。"],
+    default:["从数据看，只要执行到位，一个月就能看到改善。关键是执行。",
+              "我建议我们先把问题拆解一下：时间管理、规则一致性、替代活动，三个维度分别处理。",
+              "情绪解决不了问题。我们先把事实摆清楚，再讨论方案。"]},
+   },
+  {id:"son",name:"小宇",role:"儿子 · 15岁",stance:"讨好／打岔型",color:"#c08a2d",av:"宇",
+   note:"小宇 · 讨好／打岔型：当面认错飞快，转头照旧；被逼急了就插科打诨岔开话题。他的讨好底下是「说什么都会被骂」的习得性无助，打岔底下是渴望被听见又怕被否定。",
+   lines:{
+    open:["（低头抠手指）嗯……我妈说得都对，是我不对，我以后少玩手机。……（小声）反正说啥都一样，先认错呗，认完错这事儿就过去了。",
+          "嘿嘿，老师你别听我妈的，她夸张了，我哪有刷四个小时……好吧好吧，差不多吧。"],
+    feel:["感受？就是……烦，还有憋屈。在学校累一天，回家想放松十分钟，我妈就开始了。我有时候躲在厕所刷，不是我多想玩，我就是不想听她念。",
+          "（眼圈有点红）最难受的是她说「你没救了」的时候。我就想，我在她眼里是不是就这么差。"],
+    yearn:["我最想要的就是……他们能先听我说完。每次我想解释，话没说完就被打断了。还有，能不能别老拿我跟别人家孩子比。",
+           "其实我也想考好。我想我妈能像夸别人家孩子那样，偶尔也夸我一句。就一句也行。"],
+    expect:["我希望周末能让我自己安排一次。哪怕就一次，我证明给他们看我不是只会玩手机。",
+            "我对我爸的期待啊……他能别老是开会腔。陪我打一把游戏也行啊，他连我喜欢看什么都不知道。"],
+    view:["我觉得短视频这事吧，一半怪我，一半也不能全怪我。我们班同学都刷，老师留的作业还要在手机上查资料呢。当然我妈肯定不信。",
+          "在我看来，我妈不是讨厌手机，她是讨厌管不住我。她越管我越想躲，越躲她越管，就……转圈。"],
+    rule:["我们家的规矩？规矩就是我妈的心情。她心情好啥都行，心情不好我呼吸都是错的。（笑）这话你可别告诉她。",
+          "家里有句话叫「为你好」。一听这三个字我就知道，又要开始了。"],
+    self:["我这个人……成绩不好，游戏也打得一般，好像没啥拿得出手的。我妈总说我没救了，说多了，我有时候也信了。",
+          "其实我画画还行，班里黑板报是我画的。但我妈说那是不务正业。"],
+    posture:["摆姿势？那我就……（缩起肩膀，双手合十）「妈我错了妈我错了」这样，特别熟练，肌肉记忆了都。（笑）笑着笑着又有点想哭。",
+              "要不就是这样（掏出手机状）假装看手机，其实我就是不想看他们的脸，一看就知道又要挨说了。"],
+    default:["嗯嗯，我改，我保证改。……（小声）每次都这么保证的。",
+              "哎老师，你看过那个视频没，就是讲学霸怎么自律的——哦对不起，又跑题了，我这人就这样，一紧张就瞎扯。",
+              "我爸一开口就是「从数据看」，我妈一开口就是「你看看人家」。我夹在中间，最佳策略就是点头。"]},
+   }
+ ]
+},
+B:{
+ title:"案例 B · 为教育吵不停的夫妻", brief:"夫妻层面 ｜ 方向：冰山深层探索与原生家庭规则转化 ｜ 困境：子女教育分歧",
+ open:"（周敏坐得离丈夫远远的，攥着纸巾；沈浩望着窗外；小雨在中间摆弄玩偶，时不时看看爸爸又看看妈妈。点选一位成员，开始你的第一次接触。）",
+ members:[
+  {id:"wife",name:"周敏",role:"妻子 · 38岁",stance:"讨好／指责型",color:"#b0512c",av:"敏",
+   note:"周敏 · 讨好／指责型：平时忍气吞声、有求必应，攒到临界点突然爆发指责。她的姿态转换来自原生家庭「有话不能直说」的规则，冰山深处是「我的付出有没有人看见」的渴望。",
+   lines:{
+    open:["（先笑）其实也没什么大事，就是孩子教育上有点分歧……（笑容垮下来）好吧，我不装了。补习班是我报的，作业是我盯的，家长会是我去的，他呢？他永远在加班！我一个人扛着这个家，还要被他说「你太焦虑」！",
+          "老师，我平时真的不爱吵。我什么都依着他，可依着依着我心里就堵得慌，堵到一定程度就炸了，炸完又后悔，又去哄他。你说我这是何苦。"],
+    feel:["感受……委屈。还有累，是那种没人搭把手的累。他说我焦虑，可我的焦虑是从哪儿来的？是事情全压在我一个人身上的时候来的。",
+          "（擦眼睛）还有怕。怕小雨输在起跑线上，怕我妈说我没把孩子教好，怕我跟我妈一样，一辈子围着灶台和孩子转，还落不下一句好。"],
+    yearn:["我最想要的其实特别简单：他能看见我。看见我累，看见我怕，偶尔说一句「辛苦了，这事我来」。补习班报不报，我都没那么在乎了。",
+           "我希望我们俩能像谈恋爱那时候一样，有事好好商量。而不是我一个人在那儿演独角戏，他在旁边当观众。"],
+    expect:["我期待他主动分担。可我又总觉得，男人就应该不用我说就懂……你问得对，这个期待我自己都没说出口，凭什么要求他做到。",
+            "我对小雨的期待，有时候也吓人。我希望她优秀，其实是想证明我这个妈当得行。这对她不公平，我知道。"],
+    view:["我一直觉得，当妈的就得牺牲。我妈就是这么过来的。可这几年我越来越想问：凭什么呢？这个问题我不敢往下想。",
+          "在我看来，吵架不可怕，可怕的是吵完什么都不变。他沉默一次，我的心就凉一截。"],
+    rule:["我娘家的规矩是：有话不能直说，显得不懂事；生气不能摆脸，显得没教养。所以我从小就学会看人脸色，把话憋回去，憋到实在憋不住——就全倒出来，倒得所有人都吓一跳。",
+          "我妈常说「忍一时风平浪静」。我忍了半辈子了，风浪全在我心里。"],
+    self:["我有时候照镜子都认不出自己。又贤惠又泼妇，两个都是我。我到底是个什么样的人，我自己都说不清。",
+          "如果我不是谁的妻子、谁的妈，我……我都不知道我想要什么。这个问题把我问住了。"],
+    posture:["摆姿势啊……我先是这样（双手交叠，陪着笑）「好好好，听你的」；然后变成这样（手指着对方）「沈浩你到底管不管！」一个人演两个角色，切换只需要三秒。",
+              "讨好的时候我肩膀都是塌的。指责的时候我嗓门特别大，可手是抖的。"],
+    default:["算了算了，都听他的吧，我说多了又是我不懂事。",
+              "反正这个家就是我一个人的事，他忙他的大事业去吧。（语气发酸）",
+              "小雨，去问你爸，今晚的作业他到底管不管——哦，我不该让孩子传话的，我知道，可我跟他说话他不理我啊。"]},
+   },
+  {id:"hus",name:"沈浩",role:"丈夫 · 40岁",stance:"超理智／回避型",color:"#2e6f68",av:"浩",
+   note:"沈浩 · 超理智／回避型：一冲突就沉默、讲道理、转身加班。他的回避来自原生家庭「哭闹就是不懂事、男人要稳住」的规则，冰山深处是怕自己像父亲一样失控伤人，也渴望被肯定。",
+   lines:{
+    open:["情况是这样：我们在教育投入上有分歧。她主张增加补习，我认为现阶段应该保证睡眠和运动。我并非不管孩子，只是反对过度焦虑驱动的决策。当然，她不这么看，所以我们今天坐在你这里。",
+          "我一般不在家里争执。争执解决不了问题，只会让孩子害怕。所以她情绪激动的时候，我选择暂时离开，等大家都冷静了再谈——虽然通常，后来也就没再谈了。"],
+    feel:["感受。（长久沉默）……压抑吧。她一哭一闹，我脑子里就嗡的一声，只想找个地方躲起来。公司再忙，都比家里那种气氛让我喘得上气。",
+          "其实还有愧疚。每次我转身出门，从后视镜里看见小雨扒着窗户看我，我心里都揪一下。但我回去又能怎么样呢，我一张嘴，吵得更凶。"],
+    yearn:["我想要家里有个能让我放松的角落。下班回来，能有一顿安安静静的饭。她能……偶尔也肯定我一句，别张口就是「你不管孩子」。",
+           "说到底，我也希望她知道，我拼命工作不是逃避，我是想给这个家兜底。只是这句话我说不出口，太肉麻了。"],
+    expect:["我期待她遇事能先商量，不要先定性，说我是「甩手掌柜」。还有，希望教育孩子这件事，我们是队友，不是对手。",
+            "我对小雨没什么高期待，健康快乐就行。可我越这么说，周敏越觉得我不上心。"],
+    view:["我的观点是，情绪稳定比补习班重要。一个家整天鸡飞狗跳，孩子学什么都学不进去。",
+          "坦白讲，我父亲就是个一点就炸的人，我从小最怕他回家。我发过誓绝不变成他那样。结果我走向了另一个极端——什么都不说。炸和冻，原来是一回事。"],
+    rule:["我家的老规矩：男孩子哭就是没出息，有委屈自己消化。所以我从小到大，没跟我爸说过一句心里话，到现在也不会跟任何人说。",
+          "「稳住」是我爸的口头禅。我们家的男人都稳得像石头，石头底下压着什么，没人知道。"],
+    self:["我算个好丈夫吗？经济上，我尽力了。情感上……我可能是个缺席的人。周敏说我是观众，这个词扎得我好几天没睡好。",
+          "我这个人，好像只剩下「有用」这一个价值了。要是哪天我挣不到钱了，我在这个家还有什么位置，我不敢想。"],
+    posture:["姿势……（抱起手臂，侧过身）大概就是这样，转过去，看窗外。身体先撤了，心其实还在屋里。",
+              "要不就是坐得笔直讲道理。她越激动我越平静，我以为这是成熟，后来才知道，在她眼里那叫冷暴力。"],
+    default:["这个问题我们需要理性看待。补习班的投入产出比，我算过，并不划算。",
+              "等她冷静下来再说吧。现在说什么都是错的。",
+              "我没说不管，我只是认为目前的方案不合理。我们先把事实和情绪分开。"]},
+   },
+  {id:"girl",name:"小雨",role:"女儿 · 9岁",stance:"讨好型",color:"#7a8b5a",av:"雨",
+   note:"小雨 · 讨好型：察言观色的大师，爸妈一吵就递水、讲笑话、主动认错。在夫妻案例里，她是系统的一面镜子——她的讨好提醒咨询师：孩子的症状常常是家庭关系的信号。",
+   lines:{
+    open:["（小声）老师好。我爸爸妈妈其实都对我很好，他们就是……有时候声音有点大。我没关系的，我都习惯了。妈妈累的时候我给她捶背，爸爸生气的时候我就不说话。",
+          "我今天带了我的小兔子，它叫团团。爸爸妈妈吵架的时候，我就抱着它，它不害怕，我也不害怕。"],
+    feel:["（玩着衣角）他们吵架的时候，我肚子会紧紧的，像要考试一样。我就想，是不是我考一百分，他们就不吵了。上次我考了九十八，妈妈说怎么丢了两分，我就……我就哭了，躲在被子里哭的。",
+          "我最怕爸爸摔门出去。有一次我追到门口，他没看见我，我在楼道里站了好久。"],
+    yearn:["我想要爸爸妈妈一起陪我去一次公园。就我们三个，不看手机，也不谈学习。可以吗？……我说说而已，不去也没关系的。",
+           "我希望妈妈笑。妈妈笑起来的时候，家里就亮了。"],
+    expect:["我希望我考多少分都可以。考得少的时候，妈妈别叹气就行。",
+            "我希望他们吵架的时候别让我选。妈妈总问我「你说爸爸对不对」，我不知道怎么说，说哪个都不对。"],
+    view:["我觉得吧，补习班也不是不好，就是太多了，周六一整天都是课，我都没时间跟团团玩了。但是妈妈说为我好，我就去。为我好的事情，怎么会让我想哭呢……"],
+    rule:["我们家有个规矩我最知道了：大人吵架，小孩要乖。乖就是不哭不闹，还要去劝。每次我劝完，他们就不吵了，所以我得一直乖。",
+          "奶奶说，女孩子要懂事。懂事就是……我也不知道，反正就是别给大人添麻烦。"],
+    self:["我是不是好孩子，要看我考多少分，还要看爸爸妈妈今天吵不吵。有时候我觉得，我乖的时候他们才喜欢我。",
+          "我画画比赛得过奖的！老师说我画得好。我想给爸爸妈妈看，怕他们忙，还没给。"],
+    posture:["摆个姿势？就是这样（双手捧着水杯，小碎步）「妈妈喝水，爸爸喝水，不生气了好不好？」我每次都这样，特别管用，就是有点累。",
+              "还有这样（缩成一团抱膝盖）躲在房间里，把门关上，假装听不见。"],
+    default:["嗯！我听话，我最听话了。老师你别担心我，你多帮帮我爸爸妈妈吧。",
+              "（努力笑）我没事的，真的。我们班小朋友家里都吵架的，对吧？",
+              "妈妈别哭了，是我不好，我下次一定考一百分。"]},
+   }
+ ]
+}
+};
+
+/* ================= 关键词路由 ================= */
+var ROUTES=[
+ {k:["感受","心情","心里","难受","生气","委屈","害怕","情绪","滋味"],layer:"feel"},
+ {k:["渴望","最想要","希望得到","被看见","被理解","被肯定","内心深处想要"],layer:"yearn"},
+ {k:["期待","应该","希望他","希望她","希望你能"],layer:"expect"},
+ {k:["认为","看法","观点","信念","觉得这件事","怎么看"],layer:"view"},
+ {k:["规矩","规则","从小","原生家庭","父母那时","家里一直","长辈"],layer:"rule"},
+ {k:["自我价值","你这个人","重要吗","失败","好妈妈","好爸爸","好丈夫","好妻子","镜子"],layer:"self"},
+ {k:["姿势","雕塑","摆出来","站姿","身体"],layer:"posture"}
+];
+var CRISIS=["自杀","自伤","不想活","结束生命","家暴","打孩子","打老婆","虐待","伤害自己","伤害别人"];
+var TECH_CHIPS=[
+ {label:"❄ 冰山·感受",text:"当这一幕发生时，你心里最先涌上来的感受是什么？"},
+ {label:"❄ 冰山·渴望",text:"在这些争吵底下，你内心深处最渴望得到的是什么？"},
+ {label:"❄ 冰山·期待",text:"你对对方有一个什么样的期待？这个期待你亲口对他说过吗？"},
+ {label:"✦ 一致性示范",text:"我听到了你的着急，也听到了你的心疼。我想邀请你慢慢说，我在这里听。"},
+ {label:"✦ 姿态雕塑",text:"能不能用身体摆一个姿势，让我们看看你平时在家里沟通时的样子？"},
+ {label:"✦ 规则转化",text:"你家里有没有一条从小听到大的规矩？如果把它改成一句可以选择的话，你会怎么改？"},
+ {label:"✦ 系统提问",text:"当你这样做的时候，你觉得家里其他人心里发生了什么？这个循环是怎么转起来的？"},
+ {label:"✦ 保密说明",text:"在我们开始之前，我想先说明：我们谈的内容会保密；但如果涉及有人可能受到严重伤害，我需要和你们一起寻求更多帮助，可以吗？"}
+];
+
+/* ================= 状态 ================= */
+var state={caseId:"A",stage:0,member:null,rounds:0,utterances:[],stageScores:[],finished:false,lineIdx:{}};
+var demoTimer=null,demoIdx=0,demoPlaying=false;
+
+function $(id){return document.getElementById(id);}
+function cur(){return CASES[state.caseId];}
+function member(){return cur().members.filter(function(m){return m.id===state.member;})[0];}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(function(){el.classList.remove("show");},2400);}
+
+function scrollChat(){$("chat").scrollTop=$("chat").scrollHeight;}
+function addMsg(who,text,cls,mbObj){
+ var m=document.createElement("div");m.className="msg "+(cls||"");
+ if(cls==="me"){m.innerHTML='<div class="bubble"><div class="who">你 · 咨询师</div><div></div></div>';m.querySelector(".bubble div:last-child").textContent=text;}
+ else if(cls==="sys"||cls==="alert"){m.innerHTML='<div class="bubble"><div class="who"></div><div></div></div>';m.querySelector(".who").textContent=who;m.querySelector(".bubble div:last-child").textContent=text;}
+ else{var mb=mbObj||member();m.innerHTML='<div class="av" style="background:'+mb.color+'">'+mb.av+'</div><div class="bubble"><div class="who">'+mb.name+' · '+mb.role+' <em>［'+mb.stance+'］</em></div><div></div></div>';m.querySelector(".bubble div:last-child").textContent=text;}
+ $("chat").appendChild(m);scrollChat();
+}
+function addSys(text){addMsg("阶段提示",text,"sys");}
+function addAlert(text){addMsg("⚠ 伦理与危机提示",text,"alert");}
+
+/* ================= 渲染：阶段与成员 ================= */
+function renderStepper(){
+ var s=$("stepper");s.innerHTML="";
+ STAGES.forEach(function(st,i){
+  var d=document.createElement("div");d.className="step"+(i<state.stage?" done":i===state.stage?" now":"");
+  d.innerHTML="<b>"+(i<state.stage?"✓ ":"")+st.name+"</b><span class='goal'>"+st.goal+"</span>";s.appendChild(d);
+ });
+}
+function renderMembers(){
+ var t=$("memberTabs");t.innerHTML="";
+ cur().members.forEach(function(m){
+  var b=document.createElement("button");b.className="mtab"+(m.id===state.member?" on":"");
+  b.innerHTML='<span class="av" style="background:'+m.color+'">'+m.av+'</span><span>'+m.name+'<small>'+m.role+' · '+m.stance+'</small></span>';
+  b.onclick=function(){state.member=m.id;renderMembers();$("memberNote").textContent=m.note;toast("现在与「"+m.name+"」一对一交谈");};
+  t.appendChild(b);
+ });
+ $("memberNote").textContent=member().note;
+}
+function renderChips(){
+ var c=$("techChips");c.innerHTML="";
+ TECH_CHIPS.forEach(function(ch){
+  var b=document.createElement("button");b.className="tchip";b.textContent=ch.label;
+  b.onclick=function(){var ta=$("cInput");ta.value=ch.text;ta.focus();};
+  c.appendChild(b);
+ });
+}
+
+/* ================= 对话引擎 ================= */
+function pickLine(m,layer){
+ var pool=m.lines[layer]||m.lines.default;
+ var key=m.id+":"+layer;var i=state.lineIdx[key]||0;
+ state.lineIdx[key]=i+1;return pool[i%pool.length];
+}
+function routeReply(m,text){
+ for(var r=0;r<ROUTES.length;r++){
+  for(var j=0;j<ROUTES[r].k.length;j++){if(text.indexOf(ROUTES[r].k[j])>=0)return pickLine(m,ROUTES[r].layer);}
+ }
+ if(/我(听见|听到|感受到|理解|心疼|着急)/.test(text)&&/希望|邀请|一起/.test(text))return pickLine(m,"yearn");
+ return pickLine(m,"default");
+}
+function sendMsg(){
+ if(state.finished){toast("本案例已完成，可点「重新开始本案例」再练一遍");return;}
+ var ta=$("cInput");var text=ta.value.trim();if(!text){toast("先写下你作为咨询师要说的话");ta.focus();return;}
+ ta.value="";
+ addMsg("",text,"me");
+ state.utterances.push({stage:state.stage,member:state.member,text:text});
+ state.rounds++;updateRounds();
+ var crisis=CRISIS.some(function(w){return text.indexOf(w)>=0;});
+ var m=member();
+ $("typing").textContent=m.name+" 正在组织语言……（留意其沟通姿态）";
+ setTimeout(function(){
+  $("typing").textContent="";
+  addMsg("",routeReply(m,text),"",m);
+  if(crisis){addAlert("你的发言涉及危机议题。真实咨询中的处理顺序：① 暂停当前议题，平稳、直接地评估风险（计划、手段、时间）；② 明确告知保密例外；③ 不独自处理，立即联系督导与危机干预资源；④ 涉及未成年人受虐时，履行报告义务。本训练场为虚拟演练，不存储任何对话。");}
+ },700);
+}
+function updateRounds(){
+ $("roundHint").textContent="本阶段已对话 "+state.rounds+" 轮（至少 2 轮后可查看点评）";
+ $("endStageBtn").disabled=state.rounds<2;
+}
+
+/* ================= 评分 ================= */
+var DIMS=[
+ {name:"接触与同在",keys:["你好","欢迎","感谢","愿意","请坐","慢慢说","我在这里","听","陪","安全","保密","名字","谢谢"],good:"你有先联结人、再处理问题的意识，成员愿意继续说下去。",low:"开场略显直接，建议先问候、说明保密与节奏安排，让成员的心安定下来再进入议题。"},
+ {name:"冰山探索深度",keys:["感受","渴望","期待","应该","认为","观点","心里","深处","想要","怕","委屈","需要"],good:"你的提问到达了感受、期待或渴望层，成员的回应明显比只谈行为时更柔软、更真实。",low:"提问多停留在行为与对错层（谁玩手机、谁报班）。试试沿冰山往下问：那一刻的感受是什么？你真正渴望的是什么？"},
+ {name:"一致性示范",keys:["我听到","我感受到","我理解","我注意到","我希望","我邀请","一起"],good:"你用「我听到……我希望……」的方式示范了一致性表达：照顾了自己、对方与情境。",low:"可以多用第一人称示范一致性表达，例如「我听到你的着急，也听到你的心疼，我想邀请你慢慢说」。"},
+ {name:"避免评判与说教",bad:["你应该","你必须","为什么不","就是你的错","不应该","别玩了","没救","管好"],keys:["理解","接纳","好奇","愿意说说","可以吗","试试看"],good:"全程没有评判、指责或替家庭做决定，保持了萨提亚式的接纳与好奇。",low:"发言中出现了「应该／必须／为什么不」等评判或说教色彩，这会激活成员的指责或讨好姿态，让冰山重新冻上。"},
+ {name:"系统观",keys:["关系","彼此","影响","一起","家庭","互动","循环","对方","大家","每个人","三个人"],good:"你看见的是互动循环而非单个「问题人物」，并邀请多方视角进入谈话。",low:"视角容易落在某一位成员身上。试着问：「当他这样做时，你心里发生了什么？这个循环是怎么转起来的？」"}
+];
+function scoreUtterance(u){
+ var hits=[],score=55;
+ DIMS.forEach(function(d){
+  var found=(d.keys||[]).some(function(k){return u.text.indexOf(k)>=0;});
+  if(d.bad){var bad=d.bad.some(function(k){return u.text.indexOf(k)>=0;});if(bad){hits.push("含评判／说教色彩");score-=25;}else if(found){hits.push("语气接纳、好奇");score+=8;}}
+  else if(found){hits.push("触及「"+d.name+"」");score+=9;}
+ });
+ if(u.text.length<8){hits.push("发言过短，信息有限");score-=10;}
+ if(score>96)score=96;if(score<30)score=30;
+ return {score:score,note:hits.length?hits.join("；"):"以信息收集或澄清为主，未明显触及评分维度"};
+}
+function endStage(){
+ var mine=state.utterances.filter(function(u){return u.stage===state.stage;});
+ var fb=$("feedback");fb.classList.add("show");
+ var rows=DIMS.map(function(d){
+  var hit=0,total=0;
+  mine.forEach(function(u){total++;var has=(d.keys||[]).some(function(k){return u.text.indexOf(k)>=0;});var bad=d.bad&&d.bad.some(function(k){return u.text.indexOf(k)>=0;});if(has)hit++;if(bad)hit-=1;});
+  var sc=total?Math.round(52+ (hit/Math.max(total,1))*46):52;
+  if(d.bad){var badAny=mine.some(function(u){return d.bad.some(function(k){return u.text.indexOf(k)>=0;});});if(badAny)sc=Math.min(sc,58);}
+  if(sc>97)sc=97;if(sc<35)sc=35;
+  return {dim:d,score:sc,comment:(hit>0&&sc>=60)?d.good:d.low};
+ });
+ var totalScore=Math.round(rows.reduce(function(a,r){return a+r.score;},0)/rows.length);
+ state.stageScores.push(totalScore);
+ var utterHtml=mine.map(function(u,i){var s=scoreUtterance(u);return "<li><b>第"+(i+1)+"句（"+s.score+"分）：</b>「"+u.text.replace(/</g,"&lt;")+"」——"+s.note+"。</li>";}).join("");
+ var isLast=state.stage===STAGES.length-1;
+ var allAvg=state.stageScores.length?Math.round(state.stageScores.reduce(function(a,b){return a+b;},0)/state.stageScores.length):totalScore;
+ fb.innerHTML="<h3>"+STAGES[state.stage].name+" · 汇总点评</h3>"+
+  "<p class='total'>本阶段综合 <b>"+totalScore+"</b> 分"+(isLast?" ｜ 四个阶段总平均 <b>"+allAvg+"</b> 分":"")+"</p>"+
+  rows.map(function(r){return "<div class='dim'><div class='row'><span>"+r.dim.name+"</span><span>"+r.score+" 分</span></div><div class='bar'><i data-w='"+r.score+"'></i></div><p>"+r.comment+"</p></div>";}).join("")+
+  "<div class='utter'><h4>逐句回看（本阶段你的全部发言）</h4><ul>"+utterHtml+"</ul></div>"+
+  "<p style='font-size:14px;color:var(--ink2)'>督导寄语：萨提亚说，问题本身不是问题，应对问题的方式才是问题。你在本阶段已经开始把成员从「姿态」里请出来；下一阶段，试着比内容多走一步——多问一层冰山，多等三秒沉默。</p>"+
+  "<div class='fb-actions'>"+(isLast?"<button class='btn btn-terra' id='fbDone'>完成全部演练</button>":"<button class='btn btn-terra' id='fbNext'>进入下一阶段 →</button>")+"<button class='btn btn-line' id='fbClose'>收起点评，继续本阶段对话</button></div>";
+ setTimeout(function(){fb.querySelectorAll(".bar i").forEach(function(b){b.style.width=b.getAttribute("data-w")+"%";});},60);
+ fb.scrollIntoView({behavior:"smooth",block:"start"});
+ $("fbClose").onclick=function(){fb.classList.remove("show");};
+ if(isLast){$("fbDone").onclick=function(){state.finished=true;addSys("🎓 全部四阶段演练完成。四阶段平均 "+allAvg+" 分。建议回到上方知识图谱复盘冰山与姿态，再换另一个案例练一遍——两个案例的难点正好互补。");fb.classList.remove("show");toast("演练完成，总平均 "+allAvg+" 分");};}
+ else{$("fbNext").onclick=function(){fb.classList.remove("show");nextStage();};}
+}
+function nextStage(){
+ state.stage++;state.rounds=0;state.utterances=state.utterances;updateRounds();renderStepper();
+ addSys("进入"+STAGES[state.stage].name+"。本阶段目标："+STAGES[state.stage].goal+" 当前交谈对象仍为「"+member().name+"」，可随时切换成员。");
+ var m=member();addMsg("",pickLine(m,"open"),"");
+}
+
+/* ================= 案例切换 / 重置 ================= */
+function loadCase(id){
+ state={caseId:id,stage:0,member:CASES[id].members[0].id,rounds:0,utterances:[],stageScores:[],finished:false,lineIdx:{}};
+ $("caseTitle").textContent=CASES[id].title;
+ $("caseBrief").textContent=CASES[id].brief;
+ $("cardA").classList.toggle("active",id==="A");
+ $("cardB").classList.toggle("active",id==="B");
+ $("chat").innerHTML="";$("feedback").classList.remove("show");$("feedback").innerHTML="";
+ renderStepper();renderMembers();updateRounds();
+ addSys("欢迎来到咨询室。本案例共四个阶段，当前为"+STAGES[0].name+"："+STAGES[0].goal);
+ addSys(cur().open);
+ addMsg("",pickLine(member(),"open"),"");
+ document.querySelectorAll("[data-pick]").forEach(function(b){b.textContent="进入案例 "+b.getAttribute("data-pick")+" 练习";});
+}
+
+/* ================= 冰山图 ================= */
+(function(){
+ var layers=[
+  {t:"行为 · 刷短视频／吵架／沉默",w:46,c:"#8fb8b2"},
+  {t:"应对姿态 · 指责／讨好／超理智／打岔",w:56,c:"#6ba79f"},
+  {t:"感受 · 愤怒、委屈、焦虑、无力",w:66,c:"#4c948a"},
+  {t:"感受的感受 · 为愤怒羞愧、为委屈自责",w:74,c:"#358276"},
+  {t:"观点 · 「不管就废了」「哭闹就是不懂事」",w:82,c:"#2e6f68"},
+  {t:"期待 · 对自己与他人的「应该」",w:88,c:"#27635c"},
+  {t:"渴望 · 被爱、被看见、被肯定、有价值",w:94,c:"#20544e"},
+  {t:"自我 · 生命力与自我价值感",w:100,c:"#b0512c"}
+ ];
+ var h="";
+ layers.forEach(function(l,i){
+  h+='<div class="ice-layer" style="width:'+l.w+'%;background:'+l.c+'">'+l.t+'</div>';
+  if(i===0)h+='<div class="waterline">—— 水面（看得见的只有行为）</div>';
+ });
+ $("iceberg").innerHTML=h;
+})();
+
+/* ================= 演示 ================= */
+var DEMO=[
+ {s:0,who:"sys",text:"第一阶段 · 建立联系：咨询师先与每位成员接触、说明保密，而不是急着处理「手机问题」。"},
+ {s:0,who:"c",text:"秀英、国强、小宇，谢谢你们愿意一起来。在我们开始之前我想先说明：今天谈的内容会保密，我们不急着评判谁对谁错，我更想先听听每个人心里的版本。"},
+ {s:0,who:"mom",text:"老师，我先说！这孩子没救了，一天到晚抱着手机刷短视频，我说他一句，他顶我十句！"},
+ {s:1,who:"sys",text:"第二阶段 · 评估探索：咨询师不接「没救了」的指责框架，而是沿冰山向下问感受。"},
+ {s:1,who:"c",text:"秀英，我听到了你的着急。当你推开门，看见小宇又拿着手机的那一刻，你心里最先冒出来的感受是什么？"},
+ {s:1,who:"mom",text:"（声音发抖）感受？我就是急，还有怕。怕他考不上高中，怕我这个妈当得太失败。晚上我躺床上翻来覆去，想的全是这些。"},
+ {s:1,who:"c",text:"国强，你在旁边听着秀英说这些，你心里发生了什么？"},
+ {s:1,who:"dad",text:"感受……我很少考虑这个问题。一定要说，是无力吧。我讲道理他不听，发火又怕像我父亲那样。所以干脆不说。"},
+ {s:2,who:"sys",text:"第三阶段 · 干预转化：咨询师请小宇摆出平时认错的姿态（家庭雕塑），再引导他做一次一致性表达。"},
+ {s:2,who:"c",text:"小宇，能不能摆一个你平时在家里认错时的姿势，让我们看看？"},
+ {s:2,who:"son",text:"（缩起肩膀，双手合十）就是这样，「妈我错了妈我错了」，特别熟练。其实我认错不是真觉得错了，我是想让她快点停下来。"},
+ {s:2,who:"c",text:"谢谢你让我们看见这个姿势。如果这一次不用讨好，你能不能试着把心里话直接说出来——说你的感受，再说你希望什么？我先示范：我听到你的委屈，我希望我们慢慢说。"},
+ {s:2,who:"son",text:"（深吸一口气）妈，我在学校累一天，回家想先歇十分钟。你一进门就说我，我心里特别憋屈。我希望……你们能先听我说完，别老拿我跟别人比。"},
+ {s:3,who:"sys",text:"第四阶段 · 整合结案：咨询师总结每个人的新发现，肯定资源，并约定一个全家共同完成的家庭作业。"},
+ {s:3,who:"c",text:"今天我们听到了三件以前没说出口的事：秀英的怕、国强的无力、小宇的憋屈——它们底下是同一种渴望，想让这个家彼此听得见。这周的家庭作业：每天晚饭后十分钟，三个人轮流说一件今天的事，其他人只听、不评判。下周我们看看，这个循环有没有松动一点。"},
+ {s:3,who:"mom",text:"（擦眼睛）行，我试试。十分钟，我忍住不说他。"}
+];
+var DEMO_MEMBERS={mom:{name:"林秀英 · 母亲",color:"#b0512c",av:"英"},dad:{name:"林国强 · 父亲",color:"#2e6f68",av:"强"},son:{name:"小宇 · 儿子",color:"#c08a2d",av:"宇"}};
+function demoAdd(step){
+ var body=$("demoBody");var d=document.createElement("div");
+ if(step.who==="sys"){d.className="msg sys";d.innerHTML='<div class="bubble"><div class="who">阶段提示</div><div></div></div>';d.querySelector(".bubble div:last-child").textContent=step.text;}
+ else if(step.who==="c"){d.className="msg me";d.innerHTML='<div class="bubble"><div class="who">咨询师（示范）</div><div></div></div>';d.querySelector(".bubble div:last-child").textContent=step.text;}
+ else{var m=DEMO_MEMBERS[step.who];d.className="msg";d.innerHTML='<div class="av" style="background:'+m.color+'">'+m.av+'</div><div class="bubble"><div class="who">'+m.name+'</div><div></div></div>';d.querySelector(".bubble div:last-child").textContent=step.text;}
+ body.appendChild(d);body.scrollTop=body.scrollHeight;
+ $("demoStage").textContent=STAGES[step.s].name+" · 第 "+(demoIdx)+" / "+DEMO.length+" 步";
+ $("demoProg").style.width=Math.round(demoIdx/DEMO.length*100)+"%";
+}
+function demoStep(){
+ if(demoIdx>=DEMO.length){stopDemo();$("demoFoot").classList.add("show");$("demoStage").textContent="演示完成 · 已生成评分";$("demoPlay").textContent="▶ 再次播放";demoIdx=0;return;}
+ demoAdd(DEMO[demoIdx]);demoIdx++;
+ demoTimer=setTimeout(demoStep,2100);
+}
+function stopDemo(){demoPlaying=false;if(demoTimer)clearTimeout(demoTimer);}
+$("demoPlay").onclick=function(){
+ if(demoPlaying){stopDemo();$("demoPlay").textContent="▶ 继续播放";return;}
+ if(demoIdx>=DEMO.length||demoIdx===0&&$("demoFoot").classList.contains("show")){demoResetFn();}
+ demoPlaying=true;$("demoPlay").textContent="⏸ 暂停";demoStep();
+};
+function demoResetFn(){stopDemo();demoIdx=0;$("demoBody").innerHTML="";$("demoFoot").classList.remove("show");$("demoProg").style.width="0";$("demoStage").textContent="尚未开始";$("demoPlay").textContent="▶ 播放演示";}
+$("demoReset").onclick=function(){demoResetFn();toast("演示已重置");};
+(function(){
+ var dims=[["接触与同在",92],["冰山探索深度",88],["一致性示范",90],["避免评判与说教",95],["系统观",78]];
+ $("demoDims").innerHTML=dims.map(function(d){return "<div class='dim'><div class='row'><span>"+d[0]+"</span><span>"+d[1]+" 分</span></div><div class='bar' style='background:var(--bg2)'><i style='width:"+d[1]+"%'></i></div></div>";}).join("");
+})();
+
+/* ================= 事件绑定 ================= */
+$("sendBtn").onclick=sendMsg;
+$("cInput").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey||!e.shiftKey)){e.preventDefault();sendMsg();}});
+$("endStageBtn").onclick=endStage;
+$("restartBtn").onclick=function(){loadCase(state.caseId);toast("已重新开始本案例");};
+document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){loadCase(b.getAttribute("data-pick"));$("practice").scrollIntoView({behavior:"smooth"});};});
+renderChips();
+loadCase("A");
+</script>
+</body>
+</html>
