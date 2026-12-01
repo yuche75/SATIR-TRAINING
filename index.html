@@ -11,26 +11,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
 <style>
 :root{
-  --bg:#faf7f2; --bg2:#f3ede3; --card:#ffffff; --card2:#f7f1e7;
-  --ink:#2c2620; --ink2:#5d5347; --ink3:#8a7d6c;
-  --line:#e3d9c8; --line2:#d3c4ab;
-  --terra:#b0512c; --terra-d:#8f3f20; --terra-soft:#f6e3d8;
-  --teal:#2e6f68; --teal-d:#20544e; --teal-soft:#dcebe7;
-  --sage:#7a8b5a; --gold:#c08a2d; --gold-soft:#f4e8cd;
-  --danger:#a83226; --danger-soft:#f7ded9;
-  --shadow:0 10px 30px rgba(74,54,32,.10);
+  --bg:#f8f5ef; --bg2:#f0e9dc; --card:#fffdf8; --card2:#f6f0e4;
+  --ink:#3d3831; --ink2:#6e6458; --ink3:#9a8f7e;
+  --line:#e6dcc9; --line2:#d8cbb2;
+  --terra:#b26a48; --terra-d:#96522f; --terra-soft:#f7e6d9;
+  --teal:#5e8a7c; --teal-d:#46695d; --teal-soft:#e7efe9;
+  --sage:#8a9a6e; --gold:#b8934a; --gold-soft:#f5e9cb;
+  --danger:#b0513f; --danger-soft:#f7e2dc;
+  --hero-bg:#e2ece4; --hero-ink:#31493f; --hero-ink2:#5d7266; --hero-kicker:#5f7d6e;
+  --shadow:0 10px 30px rgba(74,54,32,.08);
   --r:14px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#1d1a16; --bg2:#242019; --card:#2a251e; --card2:#332c22;
-    --ink:#f0e9dd; --ink2:#c9bda9; --ink3:#9c8f7a;
-    --line:#453b2d; --line2:#5a4d39;
-    --terra:#d97e52; --terra-d:#e89a72; --terra-soft:#4a2f21;
-    --teal:#6fb3a9; --teal-d:#8fc8be; --teal-soft:#24403c;
-    --sage:#a3b47e; --gold:#d9ab55; --gold-soft:#453a22;
-    --danger:#e07a6a; --danger-soft:#4a2721;
-    --shadow:0 10px 30px rgba(0,0,0,.35);
+    --bg:#23211d; --bg2:#2a2721; --card:#2e2a24; --card2:#363129;
+    --ink:#e6ded0; --ink2:#c2b8a6; --ink3:#9a8f7c;
+    --line:#453d30; --line2:#5a4f3d;
+    --terra:#cf8a68; --terra-d:#e0a37f; --terra-soft:#463028;
+    --teal:#7fb0a2; --teal-d:#a8c8b8; --teal-soft:#2c3f37;
+    --sage:#a3b47e; --gold:#d0aa5e; --gold-soft:#423a24;
+    --danger:#d67d6b; --danger-soft:#452a24;
+    --hero-bg:#2b3a33; --hero-ink:#e9e6d8; --hero-ink2:#c3ccc0; --hero-kicker:#a9c4b2;
+    --shadow:0 10px 30px rgba(0,0,0,.30);
   }
 }
 *{box-sizing:border-box}
@@ -43,18 +45,18 @@ button{font-family:inherit;cursor:pointer}
 a{color:var(--teal-d)}
 
 /* ---------- Hero ---------- */
-.hero{background:var(--teal-d);color:#f5efe2;padding:44px 0 38px;position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(245,239,226,.08)}
-.hero .kicker{font-size:13px;letter-spacing:.28em;color:#cfe3dc;font-weight:700}
+.hero{background:var(--hero-bg);color:var(--hero-ink);padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:300px;height:300px;border-radius:50%;border:44px solid rgba(95,125,110,.10)}
+.hero .kicker{font-size:13px;letter-spacing:.28em;color:var(--hero-kicker);font-weight:700}
 .hero h1{font-size:clamp(30px,5.4vw,46px);margin:10px 0 8px;line-height:1.25;font-weight:900}
-.hero p.lead{max-width:760px;margin:0;color:#e6ddcb;font-size:16.5px}
+.hero p.lead{max-width:760px;margin:0;color:var(--hero-ink2);font-size:16.5px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.hero .meta span{border:1px solid rgba(245,239,226,.4);border-radius:999px;padding:4px 14px;font-size:13px;color:#f0e9da}
+.hero .meta span{border:1px solid rgba(95,125,110,.35);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--hero-ink)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 20px;font-size:15px;font-weight:700;text-decoration:none;min-height:44px;transition:transform .12s ease, background .12s ease}
 .btn:active{transform:scale(.98)}
-.btn-light{background:#f5efe2;color:#20544e}
-.btn-ghost{background:transparent;color:#f5efe2;border-color:rgba(245,239,226,.55)}
+.btn-light{background:#fdfaf2;color:#46695d}
+.btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(95,125,110,.45)}
 .btn-terra{background:var(--terra);color:#fff}
 .btn-teal{background:var(--teal);color:#fff}
 .btn-line{background:var(--card);color:var(--ink);border-color:var(--line2)}
