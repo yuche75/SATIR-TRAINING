@@ -9,14 +9,14 @@
 <!-- 离线版：不加载任何网络字体或外部资源，全站使用系统宋体 -->
 <style>
 :root{
-  --bg:#f8f5ef; --bg2:#f0e9dc; --card:#fffdf8; --card2:#f6f0e4;
-  --ink:#3d3831; --ink2:#6e6458; --ink3:#9a8f7e;
-  --line:#e6dcc9; --line2:#d8cbb2;
+  --bg:#f8f6ef; --bg2:#efe9da; --card:#fffdf7; --card2:#f7f1e4;
+  --ink:#35423a; --ink2:#6b6a5e; --ink3:#9a9584;
+  --line:#e3dcc9; --line2:#c9d2bd;
   --terra:#b26a48; --terra-d:#96522f; --terra-soft:#f7e6d9;
-  --teal:#5e8a7c; --teal-d:#46695d; --teal-soft:#e7efe9;
+  --teal:#6f9784; --teal-d:#46695d; --teal-soft:#e7efe7;
   --sage:#8a9a6e; --gold:#b8934a; --gold-soft:#f5e9cb;
   --danger:#b0513f; --danger-soft:#f7e2dc;
-  --hero-bg:#e2ece4; --hero-ink:#31493f; --hero-ink2:#5d7266; --hero-kicker:#5f7d6e;
+  --hero-bg:#e3ede3; --hero-ink:#2f4d3f; --hero-ink2:#61796a; --hero-kicker:#5f7d6e;
   --shadow:0 10px 30px rgba(74,54,32,.08);
   --r:14px;
 }
@@ -54,7 +54,7 @@ a{color:var(--teal-d)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 20px;font-size:15px;font-weight:700;text-decoration:none;min-height:44px;transition:transform .12s ease, background .12s ease}
 .btn:active{transform:scale(.98)}
-.btn-light{background:#fdfaf2;color:#46695d}
+.btn-light{background:#fbf8ef;color:#46695d}
 .btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(95,125,110,.45)}
 .btn-terra{background:var(--terra);color:#fff}
 .btn-teal{background:var(--teal);color:#fff}
@@ -508,7 +508,7 @@ A:{
  title:"案例 A · 手机放不下的一家人", brief:"亲子层面 ｜ 方向：沟通姿态识别与一致性表达 ｜ 困境：短视频使用冲突",
  open:"（一家三口坐下，母亲抱着手臂，父亲正襟危坐，儿子缩在椅子边抠手指。点选一位成员，开始你的第一次接触。）",
  members:[
-  {id:"mom",name:"林秀英",role:"母亲 · 42岁",stance:"指责型",color:"#b0512c",av:"英",
+  {id:"mom",name:"林秀英",role:"母亲 · 42岁",stance:"指责型",color:"#b26a48",av:"英",
    note:"林秀英 · 指责型：开口快、音量高，句句指向儿子与丈夫；但她的指责底下是连续失眠与「怕儿子废掉」的恐慌。问到感受与渴望时，她会慢慢软下来。",
    lines:{
     open:["老师，我先说！这孩子没救了，一天到晚抱着手机刷短视频，作业拖到半夜，成绩从年级前五十掉到两百多。我说他一句，他顶我十句；他爸呢，就在旁边装没事人！",
@@ -530,7 +530,7 @@ A:{
               "老师你评评理，我管他难道还管错了吗？我这都是为了谁？",
               "他爸就是这样，永远一句话没有。我一个人唱独角戏，唱了三年了！"]},
    },
-  {id:"dad",name:"林国强",role:"父亲 · 45岁",stance:"超理智型",color:"#2e6f68",av:"强",
+  {id:"dad",name:"林国强",role:"父亲 · 45岁",stance:"超理智型",color:"#5e8a7c",av:"强",
    note:"林国强 · 超理智型：说话条理分明、爱引用数据与道理，几乎不谈感受。他的回避底下是「怕一开口就吵得更凶」的无力，以及少年时因沉迷游戏被父亲否定的旧伤。",
    lines:{
     open:["我先陈述一下事实。小宇本学期屏幕使用时间日均约四小时，成绩下滑了约一百五十名。我认为问题的核心在于自控力训练不足，以及家庭规则执行不一致。解决方案其实很明确：制定时间表，严格执行。",
@@ -552,7 +552,7 @@ A:{
               "我建议我们先把问题拆解一下：时间管理、规则一致性、替代活动，三个维度分别处理。",
               "情绪解决不了问题。我们先把事实摆清楚，再讨论方案。"]},
    },
-  {id:"son",name:"小宇",role:"儿子 · 15岁",stance:"讨好／打岔型",color:"#c08a2d",av:"宇",
+  {id:"son",name:"小宇",role:"儿子 · 15岁",stance:"讨好／打岔型",color:"#b8934a",av:"宇",
    note:"小宇 · 讨好／打岔型：当面认错飞快，转头照旧；被逼急了就插科打诨岔开话题。他的讨好底下是「说什么都会被骂」的习得性无助，打岔底下是渴望被听见又怕被否定。",
    lines:{
     open:["（低头抠手指）嗯……我妈说得都对，是我不对，我以后少玩手机。……（小声）反正说啥都一样，先认错呗，认完错这事儿就过去了。",
@@ -581,7 +581,7 @@ B:{
  title:"案例 B · 为教育吵不停的夫妻", brief:"夫妻层面 ｜ 方向：冰山深层探索与原生家庭规则转化 ｜ 困境：子女教育分歧",
  open:"（周敏坐得离丈夫远远的，攥着纸巾；沈浩望着窗外；小雨在中间摆弄玩偶，时不时看看爸爸又看看妈妈。点选一位成员，开始你的第一次接触。）",
  members:[
-  {id:"wife",name:"周敏",role:"妻子 · 38岁",stance:"讨好／指责型",color:"#b0512c",av:"敏",
+  {id:"wife",name:"周敏",role:"妻子 · 38岁",stance:"讨好／指责型",color:"#b26a48",av:"敏",
    note:"周敏 · 讨好／指责型：平时忍气吞声、有求必应，攒到临界点突然爆发指责。她的姿态转换来自原生家庭「有话不能直说」的规则，冰山深处是「我的付出有没有人看见」的渴望。",
    lines:{
     open:["（先笑）其实也没什么大事，就是孩子教育上有点分歧……（笑容垮下来）好吧，我不装了。补习班是我报的，作业是我盯的，家长会是我去的，他呢？他永远在加班！我一个人扛着这个家，还要被他说「你太焦虑」！",
@@ -604,7 +604,7 @@ B:{
               "反正这个家就是我一个人的事，他忙他的大事业去吧。（语气发酸）",
               "小雨，去问你爸，今晚的作业他到底管不管——哦，我不该让孩子传话的，我知道，可我跟他说话他不理我啊。"]},
    },
-  {id:"hus",name:"沈浩",role:"丈夫 · 40岁",stance:"超理智／回避型",color:"#2e6f68",av:"浩",
+  {id:"hus",name:"沈浩",role:"丈夫 · 40岁",stance:"超理智／回避型",color:"#5e8a7c",av:"浩",
    note:"沈浩 · 超理智／回避型：一冲突就沉默、讲道理、转身加班。他的回避来自原生家庭「哭闹就是不懂事、男人要稳住」的规则，冰山深处是怕自己像父亲一样失控伤人，也渴望被肯定。",
    lines:{
     open:["情况是这样：我们在教育投入上有分歧。她主张增加补习，我认为现阶段应该保证睡眠和运动。我并非不管孩子，只是反对过度焦虑驱动的决策。当然，她不这么看，所以我们今天坐在你这里。",
@@ -627,7 +627,7 @@ B:{
               "等她冷静下来再说吧。现在说什么都是错的。",
               "我没说不管，我只是认为目前的方案不合理。我们先把事实和情绪分开。"]},
    },
-  {id:"girl",name:"小雨",role:"女儿 · 9岁",stance:"讨好型",color:"#7a8b5a",av:"雨",
+  {id:"girl",name:"小雨",role:"女儿 · 9岁",stance:"讨好型",color:"#8a9a6e",av:"雨",
    note:"小雨 · 讨好型：察言观色的大师，爸妈一吵就递水、讲笑话、主动认错。在夫妻案例里，她是系统的一面镜子——她的讨好提醒咨询师：孩子的症状常常是家庭关系的信号。",
    lines:{
     open:["（小声）老师好。我爸爸妈妈其实都对我很好，他们就是……有时候声音有点大。我没关系的，我都习惯了。妈妈累的时候我给她捶背，爸爸生气的时候我就不说话。",
@@ -827,14 +827,14 @@ function loadCase(id){
 /* ================= 冰山图 ================= */
 (function(){
  var layers=[
-  {t:"行为 · 刷短视频／吵架／沉默",w:46,c:"#8fb8b2"},
-  {t:"应对姿态 · 指责／讨好／超理智／打岔",w:56,c:"#6ba79f"},
-  {t:"感受 · 愤怒、委屈、焦虑、无力",w:66,c:"#4c948a"},
-  {t:"感受的感受 · 为愤怒羞愧、为委屈自责",w:74,c:"#358276"},
-  {t:"观点 · 「不管就废了」「哭闹就是不懂事」",w:82,c:"#2e6f68"},
-  {t:"期待 · 对自己与他人的「应该」",w:88,c:"#27635c"},
-  {t:"渴望 · 被爱、被看见、被肯定、有价值",w:94,c:"#20544e"},
-  {t:"自我 · 生命力与自我价值感",w:100,c:"#b0512c"}
+  {t:"行为 · 刷短视频／吵架／沉默",w:46,c:"#a9c2b2"},
+  {t:"应对姿态 · 指责／讨好／超理智／打岔",w:56,c:"#93b19e"},
+  {t:"感受 · 愤怒、委屈、焦虑、无力",w:66,c:"#7da08a"},
+  {t:"感受的感受 · 为愤怒羞愧、为委屈自责",w:74,c:"#688c76"},
+  {t:"观点 · 「不管就废了」「哭闹就是不懂事」",w:82,c:"#5e8a7c"},
+  {t:"期待 · 对自己与他人的「应该」",w:88,c:"#46695d"},
+  {t:"渴望 · 被爱、被看见、被肯定、有价值",w:94,c:"#38584c"},
+  {t:"自我 · 生命力与自我价值感",w:100,c:"#b26a48"}
  ];
  var h="";
  layers.forEach(function(l,i){
@@ -863,7 +863,7 @@ var DEMO=[
  {s:3,who:"c",text:"今天我们听到了三件以前没说出口的事：秀英的怕、国强的无力、小宇的憋屈——它们底下是同一种渴望，想让这个家彼此听得见。这周的家庭作业：每天晚饭后十分钟，三个人轮流说一件今天的事，其他人只听、不评判。下周我们看看，这个循环有没有松动一点。"},
  {s:3,who:"mom",text:"（擦眼睛）行，我试试。十分钟，我忍住不说他。"}
 ];
-var DEMO_MEMBERS={mom:{name:"林秀英 · 母亲",color:"#b0512c",av:"英"},dad:{name:"林国强 · 父亲",color:"#2e6f68",av:"强"},son:{name:"小宇 · 儿子",color:"#c08a2d",av:"宇"}};
+var DEMO_MEMBERS={mom:{name:"林秀英 · 母亲",color:"#b26a48",av:"英"},dad:{name:"林国强 · 父亲",color:"#5e8a7c",av:"强"},son:{name:"小宇 · 儿子",color:"#b8934a",av:"宇"}};
 function demoAdd(step){
  var body=$("demoBody");var d=document.createElement("div");
  if(step.who==="sys"){d.className="msg sys";d.innerHTML='<div class="bubble"><div class="who">阶段提示</div><div></div></div>';d.querySelector(".bubble div:last-child").textContent=step.text;}
@@ -893,7 +893,7 @@ $("demoReset").onclick=function(){demoResetFn();toast("演示已重置");};
 
 
 /* ================= 自选案例：上传 / 填写 / 生成实操 ================= */
-var CUSTOM_COLORS=["#b26a48","#5e8a7c","#b8934a","#8a9a6e","#7a6a9a","#9a5a6e"];
+var CUSTOM_COLORS=["#b26a48","#5e8a7c","#b8934a","#8a9a6e","#6f9784","#a67c52"];
 var STANCE_OPTIONS=["指责型","讨好型","超理智型","打岔型","讨好／指责型","超理智／回避型","一致型"];
 function cleanText(v){return String(v==null?"":v).replace(/[<>&"]/g,"").trim();}
 function arr(v){if(Array.isArray(v))return v.filter(Boolean).map(String);if(v==null||v==="")return[];return[String(v)];}
