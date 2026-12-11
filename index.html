@@ -6,9 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>萨提亚家庭咨询虚拟训练场</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<!-- 离线版：不加载任何网络字体或外部资源，全站使用系统宋体 -->
 <style>
 :root{
   --bg:#f8f5ef; --bg2:#f0e9dc; --card:#fffdf8; --card2:#f6f0e4;
@@ -37,8 +35,9 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:16px}
-h1,h2,h3,.serif{font-family:"Noto Serif SC","Noto Sans SC",serif}
+:root{--song:"Songti SC","STSong","SimSun","NSimSun","宋体","Noto Serif SC","Source Han Serif SC",serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--song);line-height:1.75;font-size:16px}
+body,button,input,textarea,select,option,h1,h2,h3,h4,.serif{font-family:var(--song)}
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
 button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
@@ -185,6 +184,26 @@ section.block{padding:40px 0 6px}
 .text-card h3{margin:0 0 8px;font-size:17.5px}
 .text-card p,.text-card li{font-size:14.5px;color:var(--ink2)}
 .text-card ul{margin:6px 0;padding-left:20px}
+
+/* ---------- Custom case ---------- */
+.custom-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+.custom-note{background:var(--gold-soft);border:1px dashed var(--gold);border-radius:10px;padding:12px 16px;font-size:14.5px;color:var(--ink)}
+.custom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:14.5px}
+.field small{color:var(--ink3);font-size:12.5px;line-height:1.5}
+.field input,.field textarea,.field select{border:1.5px solid var(--line2);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;width:100%}
+.field textarea{resize:vertical;min-height:76px}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--teal);outline-offset:1px}
+.upload-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:16px;background:var(--card2);border:1px solid var(--line);border-radius:10px}
+.upload-row input[type=file]{max-width:100%;font-size:14px}
+.member-form{border:1.5px solid var(--line);border-radius:12px;padding:16px;margin-top:14px;background:var(--bg)}
+.member-form-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.member-form-head h3{margin:0;font-size:17px}
+.custom-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.custom-status{font-size:14px;color:var(--teal-d);font-weight:700}
+@media (max-width:860px){.custom-grid{grid-template-columns:1fr}}
 footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;color:var(--ink3);font-size:13.5px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;transition:all .3s ease;z-index:50;max-width:92vw;text-align:center}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
@@ -213,11 +232,13 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;colo
     <div class="meta">
       <span>面向：研究生 · 新手家庭咨询师</span>
       <span>流派：萨提亚模式</span>
-      <span>案例：2 个 · 各 4 个阶段</span>
+      <span>案例：2 个预设 + 自选案例 · 各 4 个阶段</span>
+      <span>离线可用 · 全站宋体</span>
     </div>
     <div class="hero-actions">
       <a class="btn btn-light" href="#demo">▶ 一键播放完整演示</a>
       <a class="btn btn-ghost" href="#practice">进入案例练习</a>
+      <a class="btn btn-ghost" href="#custom">上传自选案例</a>
       <a class="btn btn-ghost" href="#guide">使用说明</a>
     </div>
   </div>
@@ -327,6 +348,65 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;colo
     </div>
   </section>
 
+
+  <!-- ============ CUSTOM CASE ============ -->
+  <section class="block" id="custom">
+    <div class="sec-head">
+      <span class="tag">自选案例 · 自己实操</span>
+      <h2>上传自己的案例，生成后立即演练</h2>
+      <p>你可以上传写好的案例文件，也可以直接在下面填写。生成后会自动进入上方练习区，仍按四阶段、点选成员一对一对话、每阶段汇总评分的方式实操。填写得越具体，成员回应越贴近你的案例；只填姓名、身份、姿态和背景也能开始，系统会按沟通姿态补齐回应。</p>
+    </div>
+    <div class="custom-card">
+      <div class="custom-note"><b>隐私提醒：</b>请先去标识化，不要填写真实姓名、学校、单位、电话等可识别信息。上传和填写只在本机页面内处理，不联网、不上传服务器；刷新页面会清空，想保留请点下方「导出案例 JSON」保存到自己电脑，下次再上传导入。</div>
+
+      <div class="upload-row">
+        <div class="field" style="flex:1;min-width:240px">
+          <label for="customFile">上传案例文件（.txt / .md / .json）</label>
+          <input type="file" id="customFile" accept=".txt,.md,.json,text/plain,application/json" />
+          <small>推荐先下载模板，按模板填写后上传。JSON 可用下方导出的文件。</small>
+        </div>
+        <button class="btn btn-line" id="downloadTemplateBtn" type="button">下载填写模板</button>
+        <button class="btn btn-line" id="fillExampleBtn" type="button">用示例填充</button>
+      </div>
+
+      <div class="custom-grid">
+        <div class="field">
+          <label for="customTitle">案例标题</label>
+          <input id="customTitle" placeholder="例如：总为手机吵架的一家人" />
+        </div>
+        <div class="field">
+          <label for="customBrief">层面与训练方向</label>
+          <input id="customBrief" placeholder="例如：亲子层面 ｜ 方向：沟通姿态与冰山探索" />
+        </div>
+        <div class="field full">
+          <label for="customBackground">案例背景与困境</label>
+          <textarea id="customBackground" rows="4" placeholder="写清家庭结构、主要冲突、谁最困扰、事情通常如何循环发生。不要写真实可识别信息。"></textarea>
+        </div>
+        <div class="field full">
+          <label for="customPaste">或粘贴案例文本后解析</label>
+          <textarea id="customPaste" rows="4" placeholder="把按模板写好的文本粘贴到这里，再点「解析粘贴文本」。"></textarea>
+        </div>
+      </div>
+      <div class="custom-actions">
+        <button class="btn btn-line btn-sm" id="parsePasteBtn" type="button">解析粘贴文本</button>
+        <span class="custom-status" id="customStatus"></span>
+      </div>
+
+      <h3 class="serif" style="margin:24px 0 4px;font-size:19px">家庭成员</h3>
+      <p style="margin:0;color:var(--ink2);font-size:14.5px">建议填写 2–4 位成员。每位成员至少填称呼、身份和沟通姿态；开场白、感受、渴望、家庭规则填得越具体，实操越真实。</p>
+      <div id="customMembers"></div>
+      <div class="custom-actions">
+        <button class="btn btn-line" id="addMemberBtn" type="button">＋ 增加一位成员</button>
+      </div>
+
+      <div class="custom-actions" style="border-top:1px solid var(--line);padding-top:18px">
+        <button class="btn btn-terra" id="startCustomBtn" type="button">生成案例并开始实操</button>
+        <button class="btn btn-teal" id="exportCustomBtn" type="button">导出案例 JSON</button>
+        <button class="btn btn-line" id="clearCustomBtn" type="button">清空重填</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ KNOWLEDGE ============ -->
   <section class="block" id="knowledge">
     <div class="sec-head">
@@ -378,6 +458,8 @@ footer{margin-top:44px;border-top:1px solid var(--line);padding:22px 0 34px;colo
           <li><b>对话方式</b>：点选成员后一对一交谈；切换成员时，前一位的谈话保留在记录中，方便对比「各说各话」。</li>
           <li><b>评分方式</b>：每阶段结束生成一次汇总点评（五维分数＋逐句回看＋建议）；四阶段全练完生成总评。</li>
           <li><b>重置</b>：点「重新开始本案例」可清空重练；刷新页面亦会重置（本页不保存记录）。</li>
+          <li><b>自选案例</b>：在「上传自选案例」栏上传 .txt/.md/.json 或手动填写，生成后进入练习区实操；文件只在本机处理。</li>
+          <li><b>离线使用</b>：把本 HTML 文件保存到电脑或手机后，双击打开即可使用，不需要联网。</li>
         </ul>
       </div>
       <div class="text-card">
@@ -808,6 +890,220 @@ $("demoReset").onclick=function(){demoResetFn();toast("演示已重置");};
  var dims=[["接触与同在",92],["冰山探索深度",88],["一致性示范",90],["避免评判与说教",95],["系统观",78]];
  $("demoDims").innerHTML=dims.map(function(d){return "<div class='dim'><div class='row'><span>"+d[0]+"</span><span>"+d[1]+" 分</span></div><div class='bar' style='background:var(--bg2)'><i style='width:"+d[1]+"%'></i></div></div>";}).join("");
 })();
+
+
+/* ================= 自选案例：上传 / 填写 / 生成实操 ================= */
+var CUSTOM_COLORS=["#b26a48","#5e8a7c","#b8934a","#8a9a6e","#7a6a9a","#9a5a6e"];
+var STANCE_OPTIONS=["指责型","讨好型","超理智型","打岔型","讨好／指责型","超理智／回避型","一致型"];
+function cleanText(v){return String(v==null?"":v).replace(/[<>&"]/g,"").trim();}
+function arr(v){if(Array.isArray(v))return v.filter(Boolean).map(String);if(v==null||v==="")return[];return[String(v)];}
+function setCustomStatus(t){var el=$("customStatus");if(el)el.textContent=t||"";}
+function memberFormHtml(idx){
+ var opts=STANCE_OPTIONS.map(function(o){return '<option value="'+o+'">'+o+'</option>';}).join("");
+ return '<div class="member-form-head"><h3>成员 '+(idx+1)+'</h3><button class="btn btn-line btn-sm remove-member" type="button">删除这位成员</button></div>'+
+ '<div class="custom-grid">'+
+ '<div class="field"><label>称呼（用化名）</label><input class="cf-name" placeholder="例如：小林" /></div>'+
+ '<div class="field"><label>身份角色</label><input class="cf-role" placeholder="例如：母亲 · 40岁" /></div>'+
+ '<div class="field"><label>沟通姿态</label><select class="cf-stance">'+opts+'</select></div>'+
+ '<div class="field"><label>人物备注（可选）</label><input class="cf-note" placeholder="例如：表面强势，底下怕失去孩子" /></div>'+
+ '<div class="field full"><label>开场白</label><textarea class="cf-open" rows="2" placeholder="这位成员第一次开口最可能说的话"></textarea></div>'+
+ '<div class="field"><label>感受（冰山）</label><textarea class="cf-feel" rows="2" placeholder="被问到感受时，他/她会说什么"></textarea></div>'+
+ '<div class="field"><label>渴望（冰山深处）</label><textarea class="cf-yearn" rows="2" placeholder="他/她内心深处最想要什么"></textarea></div>'+
+ '<div class="field"><label>期待与观点</label><textarea class="cf-expect" rows="2" placeholder="他/她对自己或他人的“应该”，以及看事情的信念"></textarea></div>'+
+ '<div class="field"><label>原生家庭规则</label><textarea class="cf-rule" rows="2" placeholder="从小听到大的规矩，例如：有话不能直说"></textarea></div>'+
+ '<div class="field full"><label>自我价值 / 补充台词（可选）</label><textarea class="cf-self" rows="2" placeholder="谈到“我是不是一个好……”“我这个人怎么样”时的回应，或其他典型台词"></textarea></div>'+
+ '</div>';
+}
+function renumberMemberForms(){
+ var forms=document.querySelectorAll("#customMembers .member-form");
+ forms.forEach(function(f,i){var h=f.querySelector(".member-form-head h3");if(h)h.textContent="成员 "+(i+1);});
+}
+function addMemberForm(data){
+ data=data||{};
+ var wrap=$("customMembers");
+ if(wrap.querySelectorAll(".member-form").length>=6){toast("最多填写 6 位成员");return null;}
+ var d=document.createElement("div");d.className="member-form";d.innerHTML=memberFormHtml(wrap.querySelectorAll(".member-form").length);
+ wrap.appendChild(d);
+ var map={".cf-name":data.name,".cf-role":data.role,".cf-note":data.note,".cf-open":data.open,".cf-feel":data.feel,".cf-yearn":data.yearn,".cf-expect":data.expect,".cf-rule":data.rule,".cf-self":data.self};
+ Object.keys(map).forEach(function(sel){if(map[sel])d.querySelector(sel).value=Array.isArray(map[sel])?map[sel].join("\n"):map[sel];});
+ if(data.stance){var sel=d.querySelector(".cf-stance");for(var i=0;i<sel.options.length;i++){if(sel.options[i].value===data.stance||data.stance.indexOf(sel.options[i].value.replace("型",""))>=0){sel.selectedIndex=i;break;}}}
+ d.querySelector(".remove-member").onclick=function(){
+   if(document.querySelectorAll("#customMembers .member-form").length<=1){toast("至少保留一位成员");return;}
+   d.remove();renumberMemberForms();
+ };
+ renumberMemberForms();return d;
+}
+function collectCustomData(){
+ var members=[];
+ document.querySelectorAll("#customMembers .member-form").forEach(function(f){
+   function v(sel){return f.querySelector(sel).value.trim();}
+   var m={name:cleanText(v(".cf-name")),role:cleanText(v(".cf-role"))||"家庭成员",stance:v(".cf-stance"),note:v(".cf-note"),open:v(".cf-open"),feel:v(".cf-feel"),yearn:v(".cf-yearn"),expect:v(".cf-expect"),rule:v(".cf-rule"),self:v(".cf-self")};
+   if(m.name)members.push(m);
+ });
+ return {title:$("customTitle").value.trim(),brief:$("customBrief").value.trim(),background:$("customBackground").value.trim(),members:members};
+}
+function fillCustomForm(data){
+ $("customTitle").value=data.title||"";
+ $("customBrief").value=data.brief||"";
+ $("customBackground").value=data.background||data.open||"";
+ $("customMembers").innerHTML="";
+ var ms=data.members&&data.members.length?data.members:[{},{}];
+ ms.slice(0,6).forEach(function(m){addMemberForm(normalizeMemberInput(m));});
+ renumberMemberForms();
+}
+function normalizeMemberInput(m){
+ m=m||{};var L=m.lines||{};
+ function pick(){for(var i=0;i<arguments.length;i++){var v=arguments[i];if(v!=null&&v!=="")return Array.isArray(v)?v.join("\n"):String(v);}return"";}
+ return {
+  name:pick(m.name,m["称呼"],m["姓名"]),role:pick(m.role,m["身份"],m["角色"]),stance:pick(m.stance,m["姿态"],m["沟通姿态"]),
+  note:pick(m.note,m["备注"]),open:pick(m.open,m.opening,L.open,m["开场白"],m["开场"]),
+  feel:pick(m.feel,m.feeling,L.feel,m["感受"]),yearn:pick(m.yearn,m.yearning,L.yearn,m["渴望"]),
+  expect:pick(m.expect,m.expectation,L.expect,m["期待"],m["期待与观点"],m.view,L.view,m["观点"]),
+  rule:pick(m.rule,L.rule,m["规则"],m["原生家庭规则"]),self:pick(m.self,L.self,m["自我"],m["自我价值"],m["补充台词"])
+ };
+}
+function stanceFallback(m,bg){
+ var n=m.name,st=m.stance||"";
+ var by={
+  "指责": {open:"我先说，这事不能再这样下去了。我着急，你们却一个个都不当回事。",feel:"（声音发紧）我就是急，也怕。怕事情越来越糟，怕最后全得我一个人收拾。",yearn:"我最想要的是有人能和我一起承担，别让我一个人着急、一个人扛。",expect:"我总觉得事情应该有个规矩。可你问我，这个“应该”是不是压得大家都喘不过气，我也说不清。",rule:"我从小听到的就是：出了问题不能躲，要管、要说清楚。所以一着急，我就忍不住提高声音。",self:"我有时候也怀疑，我这样管、这样说，是不是把家里人越推越远。",def:["反正不能就这么算了，你们得给我一个说法。","我这么着急到底是为了谁？你们怎么就不明白。"]},
+  "讨好": {open:"（先笑）其实也没什么大事，都是我不好，你们别因为我不高兴。",feel:"我心里其实挺委屈的，也累。可我一说出来，又怕你们觉得我不懂事。",yearn:"我最想要的是你们能看见我，也能听听我真正想要什么，而不只是夸我懂事。",expect:"我总觉得只要我多忍一点、多做一点，家里就能太平。现在想想，我也快撑不住了。",rule:"我从小就被教导：有话不能直说，懂事的孩子不添麻烦。所以我习惯先顺着别人。",self:"我有时候不知道，除了懂事和忍耐，我这个人还有什么值得被喜欢的。",def:["好好好，都听你们的，我没意见。","算了，是我不好，你们别生气了。"]},
+  "超理智": {open:"我们先把事实理清楚。问题需要拆解，不能只靠情绪。我的看法是，先定规则，再谈执行。",feel:"（停顿）感受……我很少说。一定要说，是无力，也怕一开口就吵得更凶。",yearn:"我希望家里能平静一点，也希望你们知道，我不是不在乎，只是不知道怎么表达。",expect:"我期待大家能理性一点、守约定一点。可我也知道，家里不是会议室。",rule:"我从小被要求稳住、有事自己扛。所以我习惯讲道理、躲开冲突。",self:"我可能在情感上是缺席的。讲道理我会，陪人难受，我不会。",def:["我们先分清事实和情绪，再讨论方案。","等大家冷静下来再说吧，现在说什么都容易吵。"]},
+  "打岔": {open:"（笑）哎呀别这么严肃嘛。你们看，我这不是挺好的吗？说点开心的吧。",feel:"其实我一紧张就想开玩笑。真要说感受，就是慌，还有点憋屈。",yearn:"我最想要的是你们先听我说完，别一上来就否定我。",expect:"我希望能有一点自己的空间，也希望你们别总拿我和别人比。",rule:"家里一有压力，我就学会了插科打诨。笑过去了，就不用面对了。",self:"我好像没什么拿得出手的，所以更怕认真起来还是被否定。",def:["哈哈，先别说这个了，换个话题吧。","嗯嗯我改我改——反正每次都这么说。"]},
+  "一致": {open:"我想把我的感受和需要说清楚，也想听听你们的。我们慢慢谈，不急着评判谁对谁错。",feel:"我现在有些着急，也有些心疼。我想先把感受说出来，再一起想办法。",yearn:"我渴望我们能彼此听见，在这个家里，每个人都重要。",expect:"我期待我们能商量出一个大家都能接受的办法，而不是谁压倒谁。",rule:"我正在学着把旧规矩改成可以选择的指南，而不是必须服从的命令。",self:"我相信我有价值，你们也一样。我们可以一起找新的相处方式。",def:["我想听听你心里的版本，我们一起看看这个循环怎么转的。","我愿意试试新的说法，也希望你愿意听。"]}
+ };
+ var key="讨好";Object.keys(by).forEach(function(k){if(st.indexOf(k)>=0)key=k;});
+ if(st.indexOf("指责")>=0&&st.indexOf("讨好")>=0)key="讨好";
+ var b=by[key];
+ return {
+  open:[m.open||b.open],
+  feel:[m.feel||b.feel],
+  yearn:[m.yearn||b.yearn],
+  expect:[m.expect||b.expect],
+  view:[m.expect||b.expect],
+  rule:[m.rule||b.rule],
+  self:[m.self||b.self],
+  posture:["（按自己平时的样子站好）这就是我在家里沟通时的姿势。站着才发现，我的身体比嘴巴更先紧张起来。"],
+  default:(m.self?[m.self]:[]).concat(b.def)
+ };
+}
+function buildCustomCase(data){
+ var members=data.members.map(function(m,i){
+   return {id:"custom"+i,name:m.name,role:m.role,stance:m.stance,color:CUSTOM_COLORS[i%CUSTOM_COLORS.length],av:m.name.charAt(0),
+     note:(m.name+" · "+m.stance+"："+(m.note||"由你上传或填写的自选案例成员。提问越往冰山深处去，回应越会从行为层走向感受、期待与渴望。")),
+     lines:stanceFallback(m,data.background)};
+ });
+ return {
+  title:"自选案例 · "+(data.title||"未命名家庭"),
+  brief:(data.brief||"自选案例 ｜ 方向：按四阶段实操")+(data.background?" ｜ 背景："+data.background.slice(0,90)+(data.background.length>90?"……":""):""),
+  open:"（自选案例已生成。背景："+(data.background||"未填写详细背景")+" 点选一位成员，开始你的第一次接触。）",
+  members:members
+ };
+}
+function startCustomCase(){
+ var data=collectCustomData();
+ if(!data.members.length){toast("请至少填写一位成员的称呼");setCustomStatus("还不能生成：至少填写一位成员的称呼。");return;}
+ CASES.C=buildCustomCase(data);
+ loadCase("C");
+ setCustomStatus("已生成「"+(data.title||"未命名家庭")+"」，共 "+data.members.length+" 位成员，已进入练习区。");
+ toast("自选案例已生成，开始实操");
+ $("practice").scrollIntoView({behavior:"smooth"});
+}
+function parseCustomText(text){
+ text=String(text||"").replace(/\r\n/g,"\n").trim();
+ if(!text)return null;
+ if(text.charAt(0)==="{"){try{var j=JSON.parse(text);return {title:j.title||j["标题"]||"",brief:j.brief||j["层面与方向"]||j["方向"]||"",background:j.background||j.open||j["背景"]||"",members:(j.members||j["成员"]||[]).map(normalizeMemberInput)};}catch(e){}}
+ var data={title:"",brief:"",background:"",members:[]};var cur=null,lastKey=null;
+ var fieldMap={"开场白":"open","开场":"open","感受":"feel","渴望":"yearn","期待":"expect","期待与观点":"expect","观点":"expect","规则":"rule","原生家庭规则":"rule","自我":"self","自我价值":"self","补充台词":"self","补充":"self","备注":"note","身份":"role","角色":"role","姿态":"stance","沟通姿态":"stance"};
+ text.split("\n").forEach(function(raw){
+   var line=raw.trim();if(!line)return;
+   var m;
+   if(m=line.match(/^(?:#+\s*)?(?:案例标题|标题)[:：]\s*(.*)$/)){data.title=m[1];cur=null;lastKey=null;return;}
+   if(m=line.match(/^(?:层面与方向|层面|方向|简介)[:：]\s*(.*)$/)){data.brief=m[1];cur=null;lastKey=null;return;}
+   if(m=line.match(/^(?:案例背景|背景|困境)[:：]\s*(.*)$/)){data.background=m[1];cur=null;lastKey="background";return;}
+   if(m=line.match(/^(?:#+\s*)?成员[:：]\s*(.+?)(?:[（(](.*?)[）)])?\s*$/)){
+     cur={name:cleanText(m[1]),role:"家庭成员",stance:"讨好型",note:"",open:"",feel:"",yearn:"",expect:"",rule:"",self:""};
+     if(m[2]){var parts=m[2].split(/[，,、/|]/).map(function(x){return x.trim();}).filter(Boolean);if(parts[0])cur.role=parts[0];if(parts[1])cur.stance=parts[1];}
+     data.members.push(cur);lastKey=null;return;
+   }
+   if(m=line.match(/^([^:：]{2,8})[:：]\s*(.*)$/)){
+     var key=fieldMap[m[1].trim()];
+     if(key&&cur){cur[key]=m[2];lastKey=key;return;}
+     if(key==="role"||key==="stance"){if(cur){cur[key]=m[2];lastKey=key;}return;}
+   }
+   if(cur&&lastKey&&cur[lastKey]!=null){cur[lastKey]+="\n"+line;}
+   else if(lastKey==="background"){data.background+="\n"+line;}
+   else if(!data.background){data.background=line;lastKey="background";}
+   else{data.background+="\n"+line;}
+ });
+ data.members=data.members.filter(function(m){return m.name;});
+ return data.members.length?data:null;
+}
+function downloadText(filename,text,type){
+ var blob=new Blob([text],{type:type||"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+var CUSTOM_TEMPLATE=[
+"标题：总为手机吵架的一家人",
+"层面与方向：亲子层面 ｜ 方向：沟通姿态与冰山探索",
+"背景：15岁儿子沉迷短视频，母亲越管越气，父亲只讲道理，儿子当面认错转头照玩。一家人都说为了这个家好，却谁也听不见谁。（请改成你的案例，并先去标识化）",
+"",
+"成员：小林（母亲，指责型）",
+"开场白：我先说，这孩子没救了，一天到晚抱着手机，我说他一句他顶我十句。",
+"感受：我就是急，也怕。怕他考不上，怕我这个妈当得太失败。",
+"渴望：我最想要他能像小时候那样跟我说说学校的事，别把我当仇人。",
+"期待与观点：我总觉得他应该自觉，小时候不管长大就管不了。",
+"原生家庭规则：小孩不能顶嘴，急了就吼，是我从小听到的规矩。",
+"自我价值：我有时候觉得自己当妈很失败，家里好像只有我一个人在着急。",
+"",
+"成员：小宇（儿子，讨好／打岔型）",
+"开场白：嗯，我妈说得都对，是我不对，我以后少玩手机。",
+"感受：就是烦，也憋屈。想放松十分钟就被念，最怕她说我没救了。",
+"渴望：我希望他们先听我说完，别老拿我跟别人比。",
+"期待与观点：我希望周末能自己安排一次，证明我不是只会玩手机。",
+"原生家庭规则：家里一听“为你好”，我就知道又要开始了。",
+"自我价值：我成绩不好，好像没啥拿得出手的，说多了我也信自己没救了。"
+].join("\n");
+function initCustomCase(){
+ if(!$("customMembers"))return;
+ addMemberForm({});addMemberForm({});
+ $("addMemberBtn").onclick=function(){addMemberForm({});};
+ $("startCustomBtn").onclick=startCustomCase;
+ $("clearCustomBtn").onclick=function(){fillCustomForm({title:"",brief:"",background:"",members:[{},{}]});$("customPaste").value="";$("customFile").value="";setCustomStatus("已清空，可以重新填写。");};
+ $("downloadTemplateBtn").onclick=function(){downloadText("萨提亚自选案例填写模板.txt",CUSTOM_TEMPLATE);toast("模板已下载，填好后上传即可");};
+ $("fillExampleBtn").onclick=function(){var d=parseCustomText(CUSTOM_TEMPLATE);if(d){fillCustomForm(d);setCustomStatus("已用示例填充，可直接点「生成案例并开始实操」，也可改成你的案例。");}};
+ $("parsePasteBtn").onclick=function(){
+   var d=parseCustomText($("customPaste").value);
+   if(!d){toast("没解析出成员，请按模板写“成员：称呼（身份，姿态）”");setCustomStatus("解析失败：请检查是否按模板写了成员行。");return;}
+   fillCustomForm(d);setCustomStatus("已解析 "+d.members.length+" 位成员，检查无误后点「生成案例并开始实操」。");
+ };
+ $("exportCustomBtn").onclick=function(){
+   var data=collectCustomData();
+   if(!data.members.length){toast("先填写至少一位成员再导出");return;}
+   downloadText((data.title||"自选案例")+".json",JSON.stringify(data,null,2),"application/json;charset=utf-8");
+   toast("案例 JSON 已导出，下次可上传导入");
+ };
+ $("customFile").addEventListener("change",function(e){
+   var file=e.target.files&&e.target.files[0];if(!file)return;
+   var reader=new FileReader();
+   reader.onload=function(){
+     var d=parseCustomText(String(reader.result||""));
+     if(!d){
+       $("customBackground").value=String(reader.result||"").slice(0,3000);
+       setCustomStatus("文件已读入背景栏，但没解析出成员。请按模板补写成员，或在下方手动填写成员。");
+       toast("已读入文件，请补填成员");
+       return;
+     }
+     fillCustomForm(d);
+     setCustomStatus("已导入「"+file.name+"」，共 "+d.members.length+" 位成员。检查后点「生成案例并开始实操」。");
+     toast("案例已导入");
+   };
+   reader.onerror=function(){toast("文件读取失败，请换 .txt/.md/.json 再试");};
+   reader.readAsText(file,"UTF-8");
+ });
+}
+initCustomCase();
+
 
 /* ================= 事件绑定 ================= */
 $("sendBtn").onclick=sendMsg;
