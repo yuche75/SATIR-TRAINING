@@ -10,13 +10,13 @@
 <style>
 :root{
   --bg:#fbfaf5; --bg2:#f3efe3; --card:#ffffff; --card2:#f8f3e8;
-  --ink:#42534a; --ink2:#758078; --ink3:#a3a89c;
+  --ink:#000000; --ink2:#222222; --ink3:#444444;
   --line:#e8e2d2; --line2:#d4ddca;
-  --terra:#c0825f; --terra-d:#a96a49; --terra-soft:#f9ece2;
-  --teal:#7fa892; --teal-d:#5f8571; --teal-soft:#eef4ee;
-  --sage:#a8b98a; --gold:#c9a55f; --gold-soft:#f8eed3;
+  --terra:#b26a48; --terra-d:#7a3f22; --terra-soft:#f9ece2;
+  --teal:#5f8571; --teal-d:#1f4d3a; --teal-soft:#eef4ee;
+  --sage:#6f7f4f; --gold:#8a6d2f; --gold-soft:#f8eed3;
   --danger:#c06a5a; --danger-soft:#fae9e4;
-  --hero-bg:#edf3ec; --hero-ink:#3d5a4b; --hero-ink2:#71867a; --hero-kicker:#7a9786;
+  --hero-bg:#edf3ec; --hero-ink:#000000; --hero-ink2:#222222; --hero-kicker:#333333;
   --shadow:0 8px 24px rgba(95,133,113,.08);
   --r:14px;
 }
@@ -42,7 +42,7 @@ a{color:var(--teal-d)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;border:1px solid transparent;padding:9px 20px;font-size:15px;font-weight:700;text-decoration:none;min-height:44px;transition:transform .12s ease, background .12s ease}
 .btn:active{transform:scale(.98)}
-.btn-light{background:#ffffff;color:#5f8571}
+.btn-light{background:#ffffff;color:#000000}
 .btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(95,125,110,.45)}
 .btn-terra{background:var(--terra);color:#fff}
 .btn-teal{background:var(--teal);color:#fff}
@@ -826,7 +826,7 @@ function loadCase(id){
  ];
  var h="";
  layers.forEach(function(l,i){
-  h+='<div class="ice-layer" style="width:'+l.w+'%;background:'+l.c+';color:'+(i<4?'#335043':'#ffffff')+'">'+l.t+'</div>';
+  h+='<div class="ice-layer" style="width:'+l.w+'%;background:'+l.c+';color:'+(i<4?'#000000':'#ffffff')+'">'+l.t+'</div>';
   if(i===0)h+='<div class="waterline">—— 水面（看得见的只有行为）</div>';
  });
  $("iceberg").innerHTML=h;
